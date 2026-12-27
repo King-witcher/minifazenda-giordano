@@ -16,6 +16,8 @@ type levelReward struct {
 	XPRequired  int        `json:"xpRequired"`
 	GreenCoins  int        `json:"greenCoins"`
 	TierChances [3]float64 `json:"tierChances"`
+	SeedScale   int        `json:"seedScale"`
+	ItemScale   int        `json:"itemScale"`
 }
 
 type tierItem struct {
@@ -36,9 +38,9 @@ type levelPrize struct {
 }
 
 var rewardTiers = []rewardTier{
-	{1, []tierItem{{"espinafre", 1}, {"amendoim", 1}, {"arroz", 1}, {"morango", 1}}},
-	{2, []tierItem{{"abacaxi", 2}, {"framboesa", 2}, {"bananeira", 1}, {"porco", 1}}},
-	{3, []tierItem{{"kiwi", 4}, {"acerola", 4}, {"cavalo", 1}, {"cerejeira", 1}}},
+	{1, []tierItem{{"espinafre", 4}, {"amendoim", 3}, {"arroz", 1}, {"morango", 2}}},
+	{2, []tierItem{{"abacaxi", 4}, {"framboesa", 3}, {"bananeira", 1}, {"porco", 1}}},
+	{3, []tierItem{{"kiwi", 4}, {"acerola", 3}, {"cavalo", 1}, {"egua", 1}}},
 }
 
 var levelRewards = buildLevelRewards()
@@ -47,7 +49,8 @@ func buildLevelRewards() []levelReward {
 	rewards := make([]levelReward, maxLevel)
 	for i := range rewards {
 		n := i + 1
-		r := levelReward{Level: n, GreenCoins: 5}
+		// O presente acompanha o nível para continuar relevante no fim da trilha.
+		r := levelReward{Level: n, GreenCoins: 5, SeedScale: 1 + n/10, ItemScale: 1 + n/25}
 		if n > 1 {
 			r.XPRequired = rewards[i-1].XPRequired + progression.XPToAdvance(n-1)
 			r.GreenCoins = n + 1
@@ -77,6 +80,15 @@ func randomIndex(limit int) int {
 	return int(n.Int64())
 }
 
+func (r levelReward) scaled(item tierItem) tierItem {
+	if shopByID[item.Item].Category == "sementes" {
+		item.Quantity *= r.SeedScale
+	} else {
+		item.Quantity *= r.ItemScale
+	}
+	return item
+}
+
 func (r levelReward) draw(roll func(int) int) levelPrize {
 	slot := roll(1000)
 	weights := progression.TierWeights(r.Level)
@@ -86,7 +98,8 @@ func (r levelReward) draw(roll func(int) int) levelPrize {
 		i++
 	}
 	tier := rewardTiers[i]
-	return levelPrize{Level: r.Level, GreenCoins: r.GreenCoins, Tier: tier.Tier, tierItem: tier.Items[roll(len(tier.Items))]}
+	item := r.scaled(tier.Items[roll(len(tier.Items))])
+	return levelPrize{Level: r.Level, GreenCoins: r.GreenCoins, Tier: tier.Tier, tierItem: item}
 }
 
 func (f *Farm) grant(r levelReward) {

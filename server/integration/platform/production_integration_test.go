@@ -29,7 +29,7 @@ func TestExistingAnimalCycles(t *testing.T) {
 			continue
 		}
 		if _, err = tx.Exec(ctx, `INSERT INTO farms SELECT jsonb_build_array(jsonb_build_object(
-			'kind', $1::text, 'production', '{"coins":1,"quantity":2,"cooldownSeconds":30,"readyAt":"2026-12-13T11:00:00Z"}'::jsonb || jsonb_build_object('cooldownSeconds',$2::int)))`, item.ID, item.GrowSeconds); err != nil {
+			'kind', $1::text, 'production', '{"coins":1,"quantity":2,"cooldownSeconds":30,"readyAt":"2026-12-13T11:00:00Z"}'::jsonb))`, item.ID); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -50,14 +50,18 @@ func TestExistingAnimalCycles(t *testing.T) {
 		if err := rows.Scan(&objects); err != nil {
 			t.Fatal(err)
 		}
-		item := testShopItem(objects[0].Kind)
+		want, ok := legacyCycles[objects[0].Kind]
+		seconds := want.hours * 3600
+		if seconds == 0 {
+			seconds = 30
+		}
 		cycle := objects[0].Production
-		if cycle.Coins != 2*item.Reward || cycle.CooldownSeconds != item.GrowSeconds || cycle.ReadyAt.Format(time.RFC3339) != "2026-12-13T11:00:00Z" {
-			t.Fatal(item.ID, cycle)
+		if !ok || cycle.Coins != 2*want.coins || cycle.CooldownSeconds != seconds || cycle.ReadyAt.Format(time.RFC3339) != "2026-12-13T11:00:00Z" {
+			t.Fatal(objects[0].Kind, cycle)
 		}
 		count++
 	}
-	if rows.Err() != nil || count != 17 {
+	if rows.Err() != nil || count != len(legacyCycles) {
 		t.Fatal(rows.Err(), count)
 	}
 }
@@ -78,11 +82,12 @@ func TestColetaWebSocketEConcorrencia(t *testing.T) {
 	second := connect(t, server.URL, cookie)
 	receive[snapshot](t, first)
 	receive[snapshot](t, second)
+	apple := testShopItem("macieira")
 	c := farm.Command{ID: "uma", Type: "collect", Object: "base-macieira"}
 	send(t, first, c)
 	result := receive[snapshot](t, first)
 	other := receive[snapshot](t, second)
-	if result.RequestID != c.ID || other.Farm.Products["maca"] != 1 || result.Farm.Coins != 120 || other.Farm.XP != 1 {
+	if result.RequestID != c.ID || other.Farm.Products["maca"] != 1 || result.Farm.Coins != 40+apple.Reward || other.Farm.XP != apple.XP {
 		t.Fatal(result, other)
 	}
 	send(t, first, c)
@@ -115,7 +120,7 @@ func TestColetaWebSocketEConcorrencia(t *testing.T) {
 		}
 	}
 	state, _, err := s.Farm(key, nil, ready)
-	if err != nil || accepted != 1 || state.Products["maca"] != 2 || state.Coins != 200 || state.XP != 2 || state.Version != 3 {
+	if err != nil || accepted != 1 || state.Products["maca"] != 2 || state.Coins != 40+2*apple.Reward || state.XP != 2*apple.XP || state.Version != 3 {
 		t.Fatal(state, accepted, err)
 	}
 }

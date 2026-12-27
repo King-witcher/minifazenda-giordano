@@ -345,7 +345,9 @@ export function createRenderer(
       (tool !== "walk" || overlay.contains(document.activeElement)
         ? cellKey(cursor)
         : null);
-    const placing = tool.startsWith("animal:") ? tool.split(":")[2] : undefined;
+    const placing = /^(animal|piece):/.test(tool)
+      ? tool.split(":")[2]
+      : undefined;
     if (active && !preview && !placing && !state.moveSource) {
       const [col, row, slot] = active.split(",").map(Number),
         kind = slot === undefined ? undefined : byObject.get(active)?.kind,
@@ -490,14 +492,22 @@ export function createRenderer(
       );
     } else if (placing && active && !preview && !gesture?.dragged) {
       const [col, row, slot] = active.split(",").map(Number);
-      const cell = { col, row, slot };
-      if (slot !== undefined)
+      if (slot !== undefined) {
+        const cell = { col, row, slot };
         drawMoving(
           placing,
           cell,
           camera,
           now,
           fits(placing, cell, byPlot, byObject),
+        );
+      } else if (tool.startsWith("piece:"))
+        drawMoving(
+          placing,
+          { col, row },
+          camera,
+          now,
+          !byObject.has(active) && !byPlot.has(active),
         );
     }
   }

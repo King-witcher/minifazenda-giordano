@@ -178,7 +178,11 @@ func (f *Farm) inventoryCommand(c Command, item ShopItem, now time.Time) error {
 			return err
 		}
 		*balance -= item.Price
-		f.Inventory[item.ID] += max(1, item.PackSize)
+		units := max(1, item.PackSize)
+		if item.ID == "gasolina" && f.hasPiece("oficina") {
+			units += units / 2
+		}
+		f.Inventory[item.ID] += units
 		return nil
 	}
 	if item.Category == "sementes" {
@@ -215,7 +219,7 @@ func (f *Farm) inventoryCommand(c Command, item ShopItem, now time.Time) error {
 		if err := f.placePath(c.Col, c.Row); err != nil {
 			return err
 		}
-	} else if err := f.placeGroup(item, placed+1, now, c.Col, c.Row); err != nil {
+	} else if err := f.placeGroup(item, 1, now, c.Col, c.Row); err != nil {
 		return err
 	}
 	if balance != nil {

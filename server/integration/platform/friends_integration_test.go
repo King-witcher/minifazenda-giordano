@@ -108,7 +108,7 @@ func TestConvitesEVisita(t *testing.T) {
 	if json.Unmarshal(initial["farm"], &scene) != nil || json.Unmarshal(initial["owner"], &profile) != nil || len(profile) != 2 || string(profile["id"]) != `"`+sol.ID+`"` {
 		t.Fatal("perfil de visita inválido")
 	}
-	for _, field := range []string{"coins", "greenCoins", "inventory", "products", "xp", "levelPrizes"} {
+	for _, field := range []string{"coins", "greenCoins", "inventory", "products", "xp", "levelPrizes", "orders", "help"} {
 		if _, ok := scene[field]; ok {
 			t.Fatalf("vazamento de %s", field)
 		}
@@ -255,7 +255,7 @@ func TestAjudaConcorrente(t *testing.T) {
 		t.Fatal(v.HelperXP, v.Helper, err)
 	}
 	saved, _, err := s.Farm(key, nil, at)
-	if err != nil || saved.Coins != f.Coins-corn.Price+13*corn.Reward || saved.Inventory["adubo"] != 0 || saved.XP != xpRequired(4)+corn.XP || saved.GreenCoins != 4 || saved.Plots[1].Col != -2 || saved.Plots[1].Row != 5 || !saved.Plots[1].NeedsTilling || saved.Plots[1].Fertilized {
+	if err != nil || saved.Coins != f.Coins-corn.Price+13*corn.Reward || saved.Inventory["adubo"] != 0 || saved.XP != xpRequired(4)+corn.XP || saved.GreenCoins != f.GreenCoins-testShopItem("adubo").Price || saved.Plots[1].Col != -2 || saved.Plots[1].Row != 5 || !saved.Plots[1].NeedsTilling || saved.Plots[1].Fertilized {
 		t.Fatal(saved, err)
 	}
 }

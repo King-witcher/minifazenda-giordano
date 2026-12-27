@@ -52,7 +52,7 @@ O estábulo com baias abertas, o curral e as três árvores frutíferas orientam
 | Material | Onde está | Uso |
 | --- | --- | --- |
 | Terreno jogável | [mundo.ts](../../client/src/rendering/camera/world.ts) e [cena.js](../../client/src/engine/scene.ts) | Terra preparada, objetos selecionáveis, caminhada, zoom e enquadramento de todas as expansões. |
-| Cultivos | [ilustracoes.js](../../client/src/rendering/environment/crops.ts) | 26 espécies na sementeira. No campo há cinco fases entre a semeadura e o apodrecimento. |
+| Cultivos | [ilustracoes.js](../../client/src/rendering/environment/crops.ts) | 40 espécies na sementeira. No campo há cinco fases entre a semeadura e o apodrecimento. |
 | Veículos | [Seis modelos](veiculos.png) e [desenhos em Canvas](../../client/src/rendering/environment/machines.ts) | Aradores com grade de discos ou lâminas, colheitadeiras com esteiras ou pneus e fertilizadores com funil ou tanque. A loja, o caderno, o cursor e a prévia do terreno usam a mesma ilustração de cada modelo. |
 | Caminhada e trabalho | [Personagem em Canvas](../../client/src/rendering/characters/farmer.ts) e [detalhe no mapa](fazendeiro-mapa.png) | Passos alternados, orientação pela projeção isométrica e gestos de colheita, preparo e semeadura. |
 | Rio | [Riacho](../../client/src/rendering/environment/creek.ts) e [visão de verão](estacao-verao.png) | Reflexos, peixes e espuma entre o terreno e os objetos. As pedras, plantas e margens acompanham as curvas da água. |

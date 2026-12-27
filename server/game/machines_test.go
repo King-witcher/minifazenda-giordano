@@ -56,13 +56,16 @@ func TestPassadaMista(t *testing.T) {
 	f.Plots[8].sow("milho", now.Add(-crops["milho"].growsIn))
 	requireRejection(t, &f, combine, now, "no_fuel")
 	apply(Command{Type: "buy", Item: "gasolina"})
-	before := f.XP
+	before, notes := f.XP, f.GreenCoins
 	apply(combine)
-	if f.Coins != 5497 || f.GreenCoins != 3 || f.XP != before+74 || f.Inventory["gasolina"] != 0 || f.Inventory[combine.Item] != 1 {
+	corn, carrot, berry := crops["milho"], crops["cenoura"], crops["mirtilo"]
+	earned := 140 + (10+13)*corn.reward + 10*(carrot.reward+berry.reward)
+	if f.Coins != earned || f.GreenCoins != notes || f.XP != before+2*corn.xp+carrot.xp+berry.xp || f.Inventory["gasolina"] != 7 || f.Inventory[combine.Item] != 1 {
 		t.Fatal(f)
 	}
+	f.Inventory["gasolina"] = 0
 	requireRejection(t, &f, plow, now, "no_fuel")
-	apply(Command{Type: "buy", Item: "gasolina"})
+	f.Inventory["gasolina"] = 1
 	requireRejection(t, &f, combine, now, "no_targets")
 	bad := plow
 	bad.Col = address(f.Bounds.MaxCol + 1)
@@ -70,7 +73,7 @@ func TestPassadaMista(t *testing.T) {
 	bad.Item = "milho"
 	requireRejection(t, &f, bad, now, "invalid_machine")
 	apply(plow)
-	if f.Coins != 5497 || f.GreenCoins != 2 || f.Inventory["gasolina"] != 0 || f.Plots[6].Fertilized || f.Plots[2].stageAt(now) != "rotten" || f.Plots[3].stageAt(now) != "ready" || f.Plots[4].stageAt(now) != "seed" || len(f.Plots) != 12 {
+	if f.Coins != earned || f.GreenCoins != notes || f.Inventory["gasolina"] != 0 || f.Plots[6].Fertilized || f.Plots[2].stageAt(now) != "rotten" || f.Plots[3].stageAt(now) != "ready" || f.Plots[4].stageAt(now) != "seed" || len(f.Plots) != 12 {
 		t.Fatal(f)
 	}
 	for _, i := range []int{0, 1, 5, 6, 8} {
@@ -137,10 +140,10 @@ func TestPacotesSemRecargaAutomatica(t *testing.T) {
 		t.Fatal(err)
 	}
 	remaining := 100 - shopByID[id].Price
-	if f.Inventory[id] != 15 || f.GreenCoins != remaining || remaining < 65 || remaining > 75 {
+	if f.Inventory[id] != 15 || f.GreenCoins != remaining || remaining != 70 {
 		t.Fatal(f)
 	}
-	if err := f.Apply(Command{Type: "sell", Item: id}, now); err != nil || f.Coins != 41 {
+	if err := f.Apply(Command{Type: "sell", Item: id}, now); err != nil || f.Coins != 40+shopByID[id].SellPrice {
 		t.Fatal(err, f)
 	}
 	for range 14 {

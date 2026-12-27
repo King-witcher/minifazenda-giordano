@@ -30,7 +30,7 @@ func invitation(from, to, player, sender, origin string) []byte {
 	fmt.Fprintf(&message, "From: Terreno Game <%s>\r\nTo: %s\r\nDate: %s\r\n", from, to, time.Now().UTC().Format(time.RFC1123Z))
 	message.WriteString("Subject: Convite para a fazenda no Terreno Game\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n")
 	body := quotedprintable.NewWriter(&message)
-	fmt.Fprintf(body, "Olá, %s!\n\n%s convidou você para jogar Minha Roça, Minha Vida no Terreno Game.\n\nVocês podem visitar as fazendas e ajudar na colheita. Quem ajuda recebe o mesmo XP!\n\nEntre no jogo e abra Amigos para aceitar ou recusar o convite.\n%s/#fazenda\n\nEquipe Terreno Game\n", player, sender, origin)
+	fmt.Fprintf(body, "Olá, %s!\n\n%s convidou você para jogar Minha Roça, Minha Vida no Terreno Game.\n\nVocês podem visitar as fazendas e ajudar na colheita. Quem ajuda também ganha XP, até um limite por dia!\n\nEntre no jogo e abra Amigos para aceitar ou recusar o convite.\n%s/#fazenda\n\nEquipe Terreno Game\n", player, sender, origin)
 	body.Close()
 	return message.Bytes()
 }

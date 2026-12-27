@@ -6,4 +6,4 @@ Mantenha o domínio em `server/game/` e o acesso ao estado agrícola em `server/
 
 O registro em `migrations.go` preserva a sequência histórica do banco compartilhado. A primeira versão combina as tabelas de conta da plataforma com as tabelas iniciais da fazenda. A versão 15 inclui o registro do jogo no catálogo.
 
-Execute `go test ./integration/platform` em `server/` para verificar a extensão. Com `ROCA_TEST_DATABASE_URL` configurado para um PostgreSQL de teste, a suíte também exercita criação e migração de fazendas, visitas e pagamentos.
+Execute `go test ./integration/platform` em `server/` para verificar a extensão. Com `ROCA_TEST_DATABASE_URL` configurado para um PostgreSQL de teste, a suíte também exercita criação e migração de fazendas, encomendas da feira, visitas e pagamentos.

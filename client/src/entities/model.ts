@@ -38,11 +38,27 @@ export interface Catalog {
     xpRequired: number;
     tierChances: [number, number, number];
     greenCoins: number;
+    seedScale: number;
+    itemScale: number;
   }[];
   rewardTiers: {
     tier: Tier;
     items: { item: string; quantity: number }[];
   }[];
+  fair: FairRules;
+}
+export interface FairRules {
+  prizeEvery: number;
+  prizeNotes: number;
+  refillSeconds: number;
+  skipSeconds: number;
+}
+export interface FairOrder {
+  id: number;
+  items: { product: string; quantity: number }[];
+  coins: number;
+  xp: number;
+  arrivesAt?: string;
 }
 export interface Farm {
   coins: number;
@@ -58,6 +74,8 @@ export interface Farm {
     object?: string;
   }[];
   products: Record<string, number>;
+  orders: { open: FairOrder[]; delivered: number; next: number };
+  help: { day: string; xp: number; limit: number };
   bounds: { minCol: number; maxCol: number; minRow: number; maxRow: number };
   objects: {
     id: string;
@@ -244,6 +262,7 @@ export type FarmCommand =
   | { type: "collect" | "removeObject" | "rotate"; object: string }
   | ({ type: "machine"; item: MachineTool; crop?: string } & Cell)
   | { type: "customize"; avatar: Avatar }
+  | { type: "deliverOrder" | "skipOrder"; order: number }
   | {
       type: "expand";
       direction: ExpansionDirection;

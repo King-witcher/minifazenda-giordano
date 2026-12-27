@@ -1,6 +1,8 @@
 # Progressão de nível
 
-As dez primeiras passagens mantêm os custos originais. Para sair do nível L, use o custo histórico de referência C da coluna de 4 XP por quadrado e some o valor arredondado de C × máximo(0, L − 10) ÷ 445. A última passagem exige 20% a mais. A compra de terreno é independente desse cálculo e fica disponível nos níveis 4, 8, 12 e assim por diante.
+As dez primeiras passagens mantêm os custos originais. Para sair do nível L, use o custo histórico de referência C da coluna de 4 XP por quadrado e some o valor arredondado de C × máximo(0, L − 10) ÷ 445. A última passagem exige 20% a mais. O rebalanceamento da economia manteve esta curva, e ninguém perde nível.
+
+A compra de terreno é independente desse cálculo e fica disponível nos níveis 4, 8, 12 e assim por diante. A primeira faixa custa 1.000 moedas por quadrado novo. Cada expansão já feita soma 1.000 a esse preço. Em notas, a conta é uma para cada 1.500 moedas, arredondada para cima. Veja a [tabela de expansões](economia.md#expansão-do-terreno).
 
 | Nível | XP acumulado | Comum / Raro / Épico |
 | ---: | ---: | --- |
@@ -14,6 +16,19 @@ As dez primeiras passagens mantêm os custos originais. Para sair do nível L, u
 | 100 | 367559 | 10% / 40% / 50% |
 
 A migração 22 preserva o nível e converte a fração já percorrida para a nova faixa, arredondando para baixo. Quem já atingiu o nível 100 mantém o excedente. A atualização não sorteia presentes nem altera o estoque. A chance de raro é (260 + piso(140 × (L − 1) ÷ 99)) por mil e a de épico é (60 + piso(440 × (L − 1) ÷ 99)) por mil. A chance de comum é o restante.
+
+## De onde vem o XP
+
+| Origem | Regra |
+| --- | --- |
+| Colheita | Valor fixo por safra, igual com ou sem adubo e na colheita precoce |
+| Árvores e animais | Valor fixo por coleta. Quem está no abrigo acumula até três |
+| Feira | 5% do custo do nível do jogador, com mínimo de 8 XP por entrega |
+| Visitas | Mesmo XP da colheita, até metade do custo do nível do visitante por dia, com mínimo de 40 XP |
+
+O XP da encomenda é calculado quando ela entra na lista e não muda se o jogador subir de nível antes de entregar. Quem está no nível 100 usa o custo da última passagem nas duas regras.
+
+O limite das visitas é definido na primeira ação do dia e volta a zero à meia-noite de Brasília. O dono da fazenda visitada sempre recebe o XP inteiro. Sem esse limite, um amigo com muitos canteiros prontos faria o visitante pular vários níveis de uma vez.
 
 ## Referência histórica, antes da migração 22
 

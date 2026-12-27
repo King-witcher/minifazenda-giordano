@@ -366,6 +366,14 @@ export function createOrderQueue(
       )
     )
       return;
+    if (
+      intent === "place" &&
+      !actions.reservePiece(
+        tool,
+        orders.filter((o) => o.intent === "place" && o.tool === tool).length,
+      )
+    )
+      return;
     if (intent === "plant") {
       const seed = actions.prepareSeed(orders);
       if (!seed) return;

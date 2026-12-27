@@ -11,7 +11,6 @@ import (
 	"terreno/apps/backend/src/services"
 	farm "terreno/farm/server/game"
 	"terreno/farm/server/game/terrain"
-	"terreno/farm/server/storage"
 )
 
 func TestGrowthOnFullCellReturnsAdultToInventory(t *testing.T) {
@@ -104,7 +103,7 @@ func TestLegacyAnimalRotation(t *testing.T) {
 			{ID: "blocked", Kind: "vaca", Col: 4, Row: 3, Slot: 4, Rotation: 1, Quantity: 1},
 			{ID: "neighbor", Kind: "galinha", Col: 4, Row: 3, Slot: 7, Quantity: 1},
 		}
-		return storage.Insert(ctx, tx, id, f)
+		return insertBeforeFair(ctx, tx, id, f)
 	})
 	if err != nil {
 		t.Fatal(err)

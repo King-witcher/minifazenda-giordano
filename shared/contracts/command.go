@@ -26,4 +26,5 @@ type Command struct {
 	Currency      string  `json:"currency,omitempty"`
 	ExpectedPrice int     `json:"expectedPrice,omitempty"`
 	ShelterID     string  `json:"shelterId,omitempty"`
+	Order         *int    `json:"order,omitempty"`
 }

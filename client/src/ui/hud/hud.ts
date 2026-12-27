@@ -29,6 +29,10 @@ function neighbors() {
   </svg><span class="friend-count" hidden></span>`;
 }
 
+function produceBasket() {
+  return `${pictograms.basket}<span class="fair-count" hidden></span>`;
+}
+
 function control({
   id,
   label,
@@ -148,12 +152,14 @@ export function buildHUD(main: HTMLElement): void {
       </div>
       <div class="hud-visit">
         <b id="visit-name" role="status"></b>
+        <span id="help-today" hidden></span>
         <button type="button" id="return-home" aria-label="Voltar à minha fazenda">↩ Minha fazenda</button>
       </div>
       <div class="hud-market" role="group" aria-label="Ações da fazenda">
         ${control({ id: "tool-till", label: "Cavar ou limpar a terra com a pá", caption: "Cavar", face: "shovel", tone: "gold", tool: true })}
         ${control({ id: "seed-picker", label: "Abrir sementeira", caption: "Plantar", face: "seedling", tone: "leaf", tool: true })}
         ${control({ id: "inventory", label: "Inventário", caption: "Baú", face: "chest", tone: "aqua" })}
+        ${control({ id: "fair", label: "Feira", caption: "Feira", face: produceBasket, tone: "leaf" })}
         ${control({ id: "gifts", label: "Presentes", caption: "Presentes", face: "gift", tone: "gold" })}
         ${control({ id: "shop", label: "Loja", caption: "Loja", face: "market", tone: "ruby", style: "hud-main-action" })}
         <button type="button" id="release-tool" aria-label="Guardar ferramenta" hidden>×</button>

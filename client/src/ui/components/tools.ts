@@ -92,11 +92,16 @@ export function openGuide(open: OpenPanel) {
     <li><b>Arar</b> · Use a pá no chão livre para criar um canteiro. Após a colheita, o solo fica esgotado. Use a pá de novo ou clique com o botão direito no canteiro para arar.</li>
     <li><b>Plantar</b> · Escolha uma semente na loja ou em Plantar. Clique em canteiros livres para enfileirar o plantio. Cada semente avulsa é cobrada ao plantar.</li>
     <li><b>Adubar</b> · Compre adubo em Insumos na loja. Selecione o saco no caderno. Aplique uma vez por safra no canteiro arado vazio antes de plantar. Cada saco rende 9 doses. Cada dose aumenta a colheita de 10 para 13 unidades (+30%). O XP continua igual.</li>
-    <li><b>Colheita precoce</b> · Aos 80% do ciclo, use a foice ou abra a ficha da planta para colher por metade das moedas e o mesmo XP. A fração de moeda é descartada. Máquinas e visitantes só colhem plantas maduras.</li>
+    <li><b>Colheita precoce</b> · Aos 80% do ciclo, use a foice ou abra a ficha da planta para colher por metade das moedas e o mesmo XP, sem cesta para a feira. A fração de moeda é descartada. Máquinas e visitantes só colhem plantas maduras.</li>
     <li><b>Colher</b> · Clique com o botão direito na planta, árvore ou animal com produção pronta. No celular, mantenha o dedo sobre o alvo. No teclado, use Shift + Enter. Ao chegar, o personagem leva ${actionMs} ms para colher.</li>
-    <li><b>Bônus de colheita</b> · Cada dez níveis de desbloqueio da planta somam 2% ao valor de colheita. O preço exibido já inclui esse bônus.</li>
-    <li><b>Sementes raras</b> · A pitaya vem em pacotes de 15 sementes por 3 notas verdes. Cada plantio ou revenda consome uma unidade do caderno. A mutante custa 4 notas por plantio. Uva, lichia e carambola custam moedas de ouro.</li>
+    <li><b>Sementes raras</b> · A pitaya vem em pacotes e a mutante é cobrada por plantio. As duas custam notas verdes. Cada plantio ou revenda de pitaya consome uma unidade do caderno.</li>
     <li><b>Trepadeiras</b> · Uva, maracujá, kiwi e feijão já vêm com estacas e fios. A muda de uva começa amarrada e cresce pelo suporte.</li>
+  </ul></details>
+  <details class="guide-topic"><summary>Feira e encomendas</summary>
+  <ul class="guide">
+    <li><b>Cestas</b> · Cada canteiro colhido maduro paga as moedas de sempre e ainda separa uma cesta. Árvores e animais somam seus produtos. Veja tudo em Produção recolhida, no caderno.</li>
+    <li><b>Encomendas</b> · Abra Feira para ver o que cada freguês pediu. A entrega usa as cestas e paga moedas e XP. Se não puder atender, dispense o freguês para chamar outro mais cedo.</li>
+    <li><b>Prêmio e melhorias</b> · A barra da feira mostra quantas entregas faltam para ganhar notas verdes. No mapa, o poço melhora o pagamento e o moinho e a cabana abrem uma vaga cada.</li>
   </ul></details>
   <details class="guide-topic"><summary>Animais e pomar</summary>
   <ul class="guide">
@@ -106,18 +111,18 @@ export function openGuide(open: OpenPanel) {
   </ul></details>
   <details class="guide-topic"><summary>Terreno, máquinas e inventário</summary>
   <ul class="guide">
-    <li><b>Expandir</b> · A cada quatro níveis, compre duas fileiras por 1.000 moedas por quadrado novo ou pague em notas. A primeira faixa custa 5 notas e as seguintes custam 2 notas a mais a cada compra. Passe o mouse sobre uma borda inferior para ver a prévia e clique para escolher o pagamento. No celular, toque uma vez para ver e outra para escolher.</li>
+    <li><b>Expandir</b> · A cada quatro níveis, compre duas fileiras em moedas ou notas. A primeira faixa custa 1.000 moedas por quadrado novo. Cada expansão feita soma 1.000 moedas a esse valor. Passe o mouse sobre uma borda inferior para ver a prévia e clique para escolher o pagamento. No celular, toque uma vez para ver e outra para escolher.</li>
     <li><b>Mover objetos</b> · Arraste animais e árvores até um espaço livre. Para mudar uma construção ou decoração de lugar, abra a ficha e escolha Mover. Canteiros ficam fixos.</li>
     <li><b>Guardar e remover</b> · Na ficha, escolha Guardar no inventário. Use Colocar no caderno para devolver a peça ao mapa. Árvores e animais recomeçam a produção ao voltar. Use Mover ou arraste a peça para manter o ciclo. Girar muda a direção no mesmo lugar. Na loja, selecione o animal e clique nos espaços livres. Cada colocação cobra uma unidade. Cada quadrado comporta nove aves ou filhotes. Bovinos e equinos adultos ocupam dois espaços vizinhos. Porcos, carneiros e árvores usam um quarto. O prisma rosa indica que a produção está pronta. Passe o ponteiro sobre o animal para ver o produto e clique com o botão direito para recolher. Remover canteiro devolve o adubo aplicado. Se houver plantação, confirme o descarte sem colheita.</li>
     <li><b>Inventário</b> · No caderno, plante sementes, coloque presentes no mapa ou venda uma unidade por ouro. A venda usa o estoque antes de retirar itens do mapa.</li>
-    <li><b>Máquinas</b> · Na loja, compre um galão por 350 moedas ou uma nota verde. Selecione Usar e clique no canto superior da área 2 × 2 ou 4 × 4, ou no centro da área 3 × 3. O cultivador prepara e semeia canteiros sem plantas, mantendo o adubo. Cada passada exige pelo menos quatro canteiros válidos e consome um galão. O fertilizador também usa uma dose de adubo por canteiro vazio. Nas visitas, colha à mão.</li>
-    <li><b>Decorar</b> · Escolha Caminho de pedras em Decorações na loja e clique no chão livre. A cobrança ocorre ao posicionar a peça.</li>
+    <li><b>Máquinas</b> · Na loja, compre um tambor com 8 galões em moedas ou notas. Com uma oficina no mapa, ele rende 12. Selecione Usar e clique no canto superior da área 2 × 2 ou 4 × 4, ou no centro da área 3 × 3. O cultivador prepara e semeia canteiros sem plantas, mantendo o adubo. Cada passada exige pelo menos quatro canteiros válidos e consome um galão. O fertilizador também usa uma dose de adubo por canteiro vazio. Nas visitas, colha à mão.</li>
+    <li><b>Decorar</b> · Escolha uma peça em Decorações na loja e clique nos quadrados livres. Cada peça é cobrada ao ser colocada. Ela continua na mão para montar cercas e caminhos. Pressione Esc ou × para soltar.</li>
   </ul></details>
   <details class="guide-topic"><summary>Amigos e presentes</summary>
   <ul class="guide">
-    <li><b>Ajudar</b> · Abra Amigos, convide pelo e-mail da conta e aguarde o aceite. Na visita, a produção e o dinheiro ficam com o dono. Cada um recebe o XP da colheita.</li>
+    <li><b>Ajudar</b> · Abra Amigos, convide pelo e-mail da conta e aguarde o aceite. Na visita, a produção e o dinheiro ficam com o dono. O dono recebe a colheita inteira. Você também ganha XP, até meio nível por dia. O limite recomeça à meia-noite de Brasília.</li>
     <li><b>Presentear amigos</b> · Na tábua de amigos, toque em Presentear para enviar uma semente surpresa gratuita ao caderno de cada amigo. O prazo de 24 horas é individual.</li>
-    <li><b>Presentes</b> · Cada nível premiado pela primeira vez rende notas verdes e um presente sorteado entre as categorias Comum, Raro e Épico. Veja as chances e os desbloqueios em Níveis e os resultados em Histórico no caderno. Você já pode usar os presentes antes de atingir o nível de compra.</li>
+    <li><b>Presentes</b> · Cada nível premiado pela primeira vez rende notas verdes e um presente, maior nos níveis altos, sorteado entre as categorias Comum, Raro e Épico. Veja as chances e os desbloqueios em Níveis e os resultados em Histórico no caderno. Você já pode usar os presentes antes de atingir o nível de compra.</li>
   </ul></details>
   <details class="guide-topic"><summary>Estações do ano</summary>
   <ul class="guide">

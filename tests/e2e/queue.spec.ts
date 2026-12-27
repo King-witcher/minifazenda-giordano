@@ -43,7 +43,9 @@ test("a fila conserva a ordem, a espécie e a ferramenta até a confirmação de
   await page.locator("#shop").click();
   await page.locator("[data-category=insumos]").click();
   await page.locator("[data-buy=adubo]").click();
-  await expect(page.locator("#green-coins")).toHaveText("4");
+  await expect(page.locator("#green-coins")).toHaveText(
+    String(5 - item("adubo").price),
+  );
   await page.keyboard.press("Escape");
   commands.length = 0;
   await seed("cenoura");
@@ -85,6 +87,7 @@ test("a fila conserva a ordem, a espécie e a ferramenta até a confirmação de
 test("novo destino substitui a caminhada sem cancelar o trabalho", async ({
   page,
 }) => {
+  const palm = (await shopCatalog(page)).item("coqueiro");
   const base = testUrl();
   const reg = await page.request.post(`${base}/api/register`, {
     data: {
@@ -127,6 +130,8 @@ test("novo destino substitui a caminhada sem cancelar o trabalho", async ({
   await page.keyboard.press("ArrowLeft");
   await page.keyboard.press("ArrowLeft");
   await expect(scene).toHaveAttribute("data-queue", "2");
-  await expect(page.locator("#coins")).toHaveText("248", { timeout: 8500 });
+  await expect(page.locator("#coins")).toHaveText(String(40 + palm.reward), {
+    timeout: 8500,
+  });
   await expect(scene).toHaveAttribute("data-queue", "0");
 });

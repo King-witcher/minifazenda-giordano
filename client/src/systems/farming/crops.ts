@@ -164,6 +164,8 @@ export function visitingFarm(): Farm {
     version: 0,
     levelPrizes: [],
     products: {},
+    orders: { open: [], delivered: 0, next: 0 },
+    help: { day: "", xp: 0, limit: 0 },
     objects: initialWorld?.objects ?? [],
     coins: 40,
     greenCoins: 5,

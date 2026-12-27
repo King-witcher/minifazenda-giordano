@@ -35,7 +35,7 @@ test("a busca da loja combina filtros e permite recuperar a lista vazia", async 
   const filters = page.getByRole("group", { name: "Filtrar sementes" });
   await filters.getByText("Posso plantar").click();
   await expect(page.locator("[data-seed]:disabled:visible")).toHaveCount(0);
-  await expect(page.locator("[data-seed=cenoura]")).toBeVisible();
+  await expect(page.locator("[data-seed=mirtilo]")).toBeVisible();
   await filters.getByText("Todas").click();
   await expect(page.locator("[data-seed]:visible")).toHaveCount(40);
 });
@@ -68,7 +68,7 @@ test("guia em 320 px compara culturas sem misturar moedas e XP", async ({
   page,
 }) => {
   await page.locator("#guide").click();
-  await expect(page.locator(".guide-topic .guide li")).toHaveCount(25);
+  await expect(page.locator(".guide-topic .guide li")).toHaveCount(27);
   await expect(page.locator(".crop-stages canvas")).toHaveCount(6);
   await page.getByText("Rendimento de cada cultura").click();
   const table = page.locator(".crop-yields");

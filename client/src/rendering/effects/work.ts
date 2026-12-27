@@ -65,7 +65,7 @@ const labels: Partial<Record<WorkAction, string>> = {
   arador: "Arando em lote",
   colheitadeira: "Colhendo em lote",
   fertilize: "Adubando",
-  place: "Colocando caminho",
+  place: "Colocando a peça",
   plant: "Plantando",
   till: "Arando",
   clear: "Limpando",

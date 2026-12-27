@@ -5,7 +5,9 @@ import type {
 } from "../../entities/model.ts";
 
 export const expansionStep = 2;
-export const coinsPerCell = 1000;
+const coinsPerCell = 1000;
+// Referência do servidor para cobrar a mesma faixa em notas.
+const noteValue = 1500;
 
 export type ExpansionPrice = {
   cells: number;
@@ -29,12 +31,12 @@ export function expansionOffer(
   const width = bounds.maxCol - bounds.minCol + 1;
   const height = bounds.maxRow - bounds.minRow + 1;
   const count = Math.max(0, (width + height - 16) / expansionStep);
-  const cost = 5 + count * 2;
   const requiredLevel = (count + 1) * 4;
   if (level < requiredLevel) return null;
   function price(length: number): ExpansionPrice | null {
     const cells = length * expansionStep;
-    const gold = cells * coinsPerCell;
+    const gold = cells * coinsPerCell * (count + 1);
+    const cost = Math.ceil(gold / noteValue);
     if (coins < gold && notes < cost) return null;
     return {
       cells,

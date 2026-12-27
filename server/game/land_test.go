@@ -27,7 +27,7 @@ func TestExpansionPayments(t *testing.T) {
 		if err := f.Apply(c, now); err != nil || f.Coins != 0 || f.GreenCoins != 12 || f.Bounds.Area() != 80 {
 			t.Fatal(first, f.Bounds, f.Coins, f.GreenCoins, err)
 		}
-		f.Coins = 20000
+		f.Coins = 40000
 		c.Direction = "south"
 		if first == "south" {
 			c.Direction = "east"
@@ -36,7 +36,7 @@ func TestExpansionPayments(t *testing.T) {
 		requireRejection(t, &f, c, now, "level_locked")
 		f.XP++
 		requireRejection(t, &f, c, now, "price_changed")
-		c.ExpectedPrice = 20000
+		c.ExpectedPrice = 40000
 		if err := f.Apply(c, now); err != nil || f.Coins != 0 || f.GreenCoins != 12 || f.Bounds.Area() != 100 {
 			t.Fatal(c.Direction, f.Bounds, f.Coins, f.GreenCoins, err)
 		}
@@ -46,7 +46,7 @@ func TestExpansionPayments(t *testing.T) {
 func TestLegacyExpansionAndNotes(t *testing.T) {
 	now := time.Now().UTC()
 	f := New(now)
-	f.XP, f.GreenCoins, f.Coins = levelRewards[9].XPRequired, 12, 9000
+	f.XP, f.GreenCoins, f.Coins = levelRewards[9].XPRequired, 11+22, 9000
 	for _, currency := range []string{"", "greenCoins"} {
 		if err := f.Apply(Command{Type: "expand", Direction: "east", Currency: currency}, now); err != nil {
 			t.Fatal(err)
@@ -64,6 +64,7 @@ func TestCincoEstagiosELimpeza(t *testing.T) {
 	for _, id := range []string{"mirtilo", "cenoura", "milho", "teste-longa"} {
 		f := New(at)
 		f.Inventory[id] = 1
+		f.Coins = 200
 		if err := f.Apply(Command{Type: "plant", Plot: address(4), Crop: id}, at); err != nil {
 			t.Fatal(err)
 		}
@@ -226,6 +227,7 @@ func TestLimitesDeExpansao(t *testing.T) {
 func TestCaminho(t *testing.T) {
 	now := time.Now().UTC()
 	f := New(now)
+	f.Coins = 3 * shopByID["caminho"].Price
 	coins, green, initial := f.Coins, f.GreenCoins, len(f.Objects)
 	item := shopByID["caminho"]
 	if item.Category != "decoracoes" || item.Currency != "coins" {

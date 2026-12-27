@@ -29,35 +29,40 @@ func TestInventarioEVenda(t *testing.T) {
 	f.XP = levelRewards[13].XPRequired
 	run("buy", "gasolina", "")
 	f.XP = 0
-	if f.Coins != 40 || f.GreenCoins != 4 || f.Inventory["gasolina"] != 1 || len(f.Objects) != 5 {
+	if f.Coins != 40 || f.GreenCoins != 4 || f.Inventory["gasolina"] != 8 || len(f.Objects) != 5 {
 		t.Fatal(f)
 	}
 	run("place", "gasolina", "inventory_only")
-	run("sell", "gasolina", "")
+	coins := f.Coins
+	for range 8 {
+		run("sell", "gasolina", "")
+		coins += shopByID["gasolina"].SellPrice
+	}
 	run("sell", "gasolina", "no_item")
 	run("sell", "macieira", "no_item")
 	run("buy", "macieira", "level_locked")
 	run("buy", "pitaya", "level_locked")
 	run("plant", "pitaya", "no_seed")
-	if f.Coins != 41 || f.GreenCoins != 4 {
+	if f.Coins != coins || f.GreenCoins != 4 {
 		t.Fatal(f)
 	}
 	f.Inventory["pitaya"] = 2
 	run("sell", "pitaya", "")
 	run("plant", "pitaya", "")
-	if f.Coins != 42 || f.GreenCoins != 4 || f.Inventory["pitaya"] != 0 {
+	coins += shopByID["pitaya"].SellPrice
+	if f.Coins != coins || f.GreenCoins != 4 || f.Inventory["pitaya"] != 0 {
 		t.Fatal(f)
 	}
 	// Um presente não cobra a compra, não afeta a árvore base e pode ser usado antes do nível.
 	f.Inventory["macieira"] = 2
 	run("place", "macieira", "")
 	run("sell", "macieira", "")
-	if o := objectByID(t, f, "item-macieira"); o.Quantity != 1 || f.Inventory["macieira"] != 1 || f.Coins != 49 {
+	if o := objectByID(t, f, "item-macieira"); o.Quantity != 1 || f.Inventory["macieira"] != 1 || f.Coins != coins+shopByID["macieira"].SellPrice {
 		t.Fatal(o, f)
 	}
 	run("place", "macieira", "no_item")
 	run("sell", "macieira", "")
-	if len(f.Objects) != 5 || objectByID(t, f, "base-macieira").Production == nil || f.Coins != 56 {
+	if len(f.Objects) != 5 || objectByID(t, f, "base-macieira").Production == nil || f.Coins != coins+2*shopByID["macieira"].SellPrice {
 		t.Fatal(f)
 	}
 	f.XP = levelRewards[4].XPRequired

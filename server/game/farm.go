@@ -8,6 +8,7 @@ import (
 	"terreno/apps/backend/src/problem"
 
 	"terreno/farm/server/game/economy"
+	"terreno/farm/server/game/fair"
 	"terreno/farm/shared/contracts"
 	"terreno/farm/shared/schemas"
 )
@@ -58,6 +59,8 @@ type Farm struct {
 	Bounds       Bounds         `json:"bounds"`
 	Objects      []WorldObject  `json:"objects"`
 	Avatar       Avatar         `json:"avatar"`
+	Orders       fair.Board     `json:"orders"`
+	Help         HelpLedger     `json:"help"`
 }
 
 type Command = contracts.Command
@@ -73,12 +76,15 @@ func New(now time.Time) Farm {
 	for i, crop := range []string{"mirtilo", "cenoura"} {
 		f.Plots[i].sow(crop, now.Add(-crops[crop].growsIn))
 	}
+	f.RefreshOrders(now)
+	f.RefreshHelp(now)
 	return f
 }
 
 // Apply executa um comando e avança a versão em caso de sucesso.
 func (f *Farm) Apply(c Command, now time.Time) error {
 	f.ExpandPens()
+	f.RefreshOrders(now)
 	if !f.HerdDue(now) {
 		return f.applyCommand(c, now)
 	}
@@ -100,7 +106,13 @@ func (f *Farm) Apply(c Command, now time.Time) error {
 }
 
 func (f *Farm) applyCommand(c Command, now time.Time) error {
+	// O limite usa o nível anterior à ação e só é gravado se ela for aceita.
+	help := f.helpToday(now)
 	switch c.Type {
+	case "deliverOrder", "skipOrder":
+		if err := f.handleOrder(c, now); err != nil {
+			return err
+		}
 	case "removeObject":
 		if err := f.storeObject(c.Object); err != nil {
 			return err
@@ -210,7 +222,9 @@ func (f *Farm) applyCommand(c Command, now time.Time) error {
 	}
 	if c.Type == "buy" || c.Type == "sell" || c.Type == "place" || c.Type == "removeObject" {
 		f.pairAnimals(now, true)
+		f.RefreshOrders(now)
 	}
+	f.Help = help
 	f.Version++
 	return nil
 }

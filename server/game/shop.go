@@ -8,6 +8,9 @@ import (
 	"terreno/farm/shared/catalogs"
 )
 
+// As sementes de tier 4 usam notas verdes.
+const rareSeedTier = 4
+
 type ShopItem struct {
 	InventoryOnly bool   `json:"inventoryOnly,omitempty"`
 	ID            string `json:"id"`
@@ -27,51 +30,24 @@ type ShopItem struct {
 }
 
 // Custo da oferta inteira, incluindo todas as unidades de um pacote.
-// A equivalência é apenas contábil. Os saldos não são conversíveis.
 func (s ShopItem) costInGold() int {
 	if s.Currency == "greenCoins" {
-		return 3 * s.Price
+		return economy.NoteValue * s.Price
 	}
 	return s.Price
 }
 
 func (s *ShopItem) setProduction() {
 	if s.Category == "sementes" {
-		if s.GrowSeconds <= 0 || s.XP <= 0 || s.Tier < 1 || s.Tier > rareSeedTier || (s.Tier == rareSeedTier) != (s.Currency == "greenCoins") {
+		if s.GrowSeconds <= 0 || s.Reward <= 0 || s.XP <= 0 || s.Tier < 1 || s.Tier > rareSeedTier || (s.Tier == rareSeedTier) != (s.Currency == "greenCoins") {
 			panic("semente sem regra de cultivo compatível: " + s.ID)
 		}
-		base := economy.BaseProfit(s.ID, s.Tier, cropPercentile(s.ID, s.Tier))
-		s.Reward = economy.CropReward(base, s.Level, s.GrowSeconds, s.costInGold(), s.PackSize)
-		// O pagamento unitário usa o custo de referência, antes do ajuste de compra.
-		s.Price = economy.SeedPrice(s.ID, s.Price)
-		s.XP = economy.HarvestXP(s.ID, s.XP)
 		crops[s.ID] = cropRule{s.Price, s.Reward, s.XP, time.Duration(s.GrowSeconds) * time.Second}
 	} else if rule, ok := producers[s.ID]; ok {
-		if s.Category == "arvores" {
-			rule.Coins = economy.HarvestWithLevelBonus(rule.Coins, s.Level)
-			producers[s.ID] = rule
-		}
 		s.GrowSeconds = rule.Seconds
 		s.Reward = rule.Coins
 		s.XP = rule.XP
 	}
-}
-
-// Estimativa interna para comparar margens por dia. Nunca credita o saldo.
-func (s ShopItem) dailyProfit(fertilized bool) int {
-	if s.GrowSeconds == 0 {
-		return 0
-	}
-	if s.Category != "sementes" {
-		// Árvores e animais são comprados só uma vez.
-		return (86400/s.GrowSeconds)*s.Reward - s.costInGold()
-	}
-	units := max(1, s.PackSize)
-	margin := (s.Reward*economy.HarvestUnits(fertilized)*units - s.costInGold()) * economy.DosesPerBag
-	if fertilized {
-		margin -= units * shopByID["adubo"].costInGold()
-	}
-	return int(int64(margin) * 86400 / int64(s.GrowSeconds*units*economy.DosesPerBag))
 }
 
 var shopItems, youngItems []ShopItem
@@ -93,7 +69,7 @@ func init() {
 			shopByID[item.ID] = *item
 			continue
 		}
-		if item.PackSize != 0 && (item.PackSize < 2 || item.Category != "sementes" || item.Currency != "greenCoins") {
+		if item.PackSize != 0 && (item.PackSize < 2 || (item.Category != "sementes" && item.Category != "insumos") || item.Currency != "greenCoins") {
 			panic("pacote inválido: " + item.ID)
 		}
 		if duplicate || item.ID == "" || item.Level < 1 || item.Level > 60 ||
@@ -104,12 +80,5 @@ func init() {
 		item.setProduction()
 		shopItems = append(shopItems, *item)
 		shopByID[item.ID] = *item
-	}
-	for tier, ids := range cropRanks {
-		for _, id := range ids {
-			if shopByID[id].Tier != tier {
-				panic("cultura fora do tier no catálogo: " + id)
-			}
-		}
 	}
 }

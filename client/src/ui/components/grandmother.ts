@@ -172,7 +172,8 @@ export function grandmother(board: HTMLElement, state: GameState) {
     intro.innerHTML = `<div>${image}<div><h3>Vó Jandira</h3><p>Agora é você que vai tocar a vida na roça.</p></div></div>
       <ol><li>Colha com o botão direito ou segure o toque.</li>
       <li>Use a pá na terra rachada.</li><li>Abra Plantar e escolha uma semente.</li>
-      <li>Toque na terra arada. Prontinho!</li></ol>`;
+      <li>Toque na terra arada. Prontinho!</li>
+      <li>Junte as cestas da colheita e atenda os fregueses na Feira.</li></ol>`;
     body.prepend(intro);
     if (!state.farm || state.visiting || !memory) return;
     const replay = document.createElement("button");

@@ -19,7 +19,7 @@ export type { Cell, ExpansionDirection };
 export type Tool =
   | "walk"
   | "plow"
-  | "path"
+  | `piece:${"buy" | "place"}:${string}`
   | `animal:${"buy" | "place"}:${string}`
   | "select"
   | "fertilize"
@@ -126,6 +126,7 @@ export interface SceneActions {
     expectedPrice: number,
   ): Result;
   reserveFertilizer(count: number): boolean;
+  reservePiece(tool: Tool, queued: number): boolean;
   prepareSeed(orders: readonly Order[]): SeedChoice | undefined;
 }
 export type FarmView = Pick<Farm, "bounds" | "plots" | "objects"> &

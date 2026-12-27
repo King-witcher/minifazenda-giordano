@@ -104,10 +104,16 @@
     padding-inline: 3px;
   }
 }
-@media (max-width: 365px) {
+/* Seis ações e Amigos dividem a mesma faixa no celular. */
+@media (max-width: 430px) {
   .game-hud :is(.hud-market, .hud-social) {
-    --hud-size: clamp(36px, 12.5vw, 44px);
+    --hud-size: clamp(34px, calc((100vw - 76px) / 7), 44px);
   }
+  .game-hud .hud-market {
+    gap: 8px;
+  }
+}
+@media (max-width: 365px) {
   .game-hud :is(.hud-market, .hud-social) .hud-caption:not(.sr-only) {
     font-size: 0.625rem;
   }

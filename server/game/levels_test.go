@@ -68,7 +68,7 @@ func checkPrizes(t *testing.T, f Farm, levels ...int) {
 	}
 	earned := map[string]int{}
 	for i, p := range f.LevelPrizes {
-		if p.Level != levels[i] || p.Tier < 1 || p.Tier > 3 || !slices.Contains(rewardTiers[p.Tier-1].Items, p.tierItem) {
+		if p.Level != levels[i] || p.Tier < 1 || p.Tier > 3 || !slices.ContainsFunc(rewardTiers[p.Tier-1].Items, func(item tierItem) bool { return levelRewards[p.Level-1].scaled(item) == p.tierItem }) {
 			t.Fatal(p, levels[i])
 		}
 		earned[p.Item] += p.Quantity
@@ -102,7 +102,7 @@ func TestChancesExatas(t *testing.T) {
 				return n - 1
 			})
 			counts[p.Tier-1]++
-			if p.Level != r.Level || p.tierItem != rewardTiers[p.Tier-1].Items[len(rewardTiers[p.Tier-1].Items)-1] {
+			if p.Level != r.Level || p.tierItem != r.scaled(rewardTiers[p.Tier-1].Items[len(rewardTiers[p.Tier-1].Items)-1]) {
 				t.Fatal(p)
 			}
 		}

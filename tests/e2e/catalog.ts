@@ -13,3 +13,9 @@ export async function shopCatalog(page: Page) {
   }
   return { ...catalog, item };
 }
+
+// Cada expansão já feita encarece o quadrado em 1.000 moedas.
+export function expansionPrice(cells: number, expansions: number) {
+  const coins = cells * 1000 * (expansions + 1);
+  return { coins, notes: Math.ceil(coins / 1500) };
+}

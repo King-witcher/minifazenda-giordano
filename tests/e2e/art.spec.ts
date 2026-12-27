@@ -50,7 +50,7 @@ test("dicas da avó acompanham a colheita, o preparo e o plantio. O som é opcio
   await crop.click({ button: "right" });
   await expect(card).toHaveAttribute("data-step", "plant");
   await page.locator("#seed-picker").click();
-  await page.locator("[data-seed=cenoura]").click();
+  await page.locator("[data-seed=mirtilo]").click();
   await crop.click();
   await expect(card).toHaveAttribute("data-step", "done");
   await card.getByRole("button").click();

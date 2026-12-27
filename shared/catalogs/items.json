@@ -4,11 +4,12 @@
     "name": "Mirtilo",
     "category": "sementes",
     "currency": "coins",
-    "price": 15,
+    "price": 5,
     "description": "Pequenos frutos de um azul profundo amadurecem em cachos.",
     "level": 1,
     "sellPrice": 1,
     "tier": 1,
+    "reward": 2,
     "xp": 1,
     "growSeconds": 1200
   },
@@ -17,12 +18,13 @@
     "name": "Milho",
     "category": "sementes",
     "currency": "coins",
-    "price": 40,
+    "price": 185,
     "description": "Espigas douradas crescem entre folhas verdes.",
     "level": 2,
-    "sellPrice": 2,
+    "sellPrice": 46,
     "tier": 1,
-    "xp": 28,
+    "reward": 156,
+    "xp": 9,
     "growSeconds": 115200
   },
   {
@@ -30,12 +32,13 @@
     "name": "Cenoura",
     "category": "sementes",
     "currency": "coins",
-    "price": 20,
+    "price": 85,
     "description": "A folhagem fina esconde uma raiz de cor viva.",
     "level": 1,
-    "sellPrice": 1,
+    "sellPrice": 21,
     "tier": 1,
-    "xp": 17,
+    "reward": 71,
+    "xp": 6,
     "growSeconds": 57600
   },
   {
@@ -43,12 +46,13 @@
     "name": "Feijão",
     "category": "sementes",
     "currency": "coins",
-    "price": 80,
+    "price": 60,
     "description": "O feijão sobe pelos fios entre as estacas e dá vagens compridas.",
     "level": 2,
-    "sellPrice": 4,
+    "sellPrice": 15,
     "tier": 1,
-    "xp": 13,
+    "reward": 51,
+    "xp": 5,
     "growSeconds": 43200
   },
   {
@@ -56,12 +60,13 @@
     "name": "Espinafre",
     "category": "sementes",
     "currency": "coins",
-    "price": 70,
+    "price": 45,
     "description": "Folhas verdes e largas dão corpo ao canteiro.",
     "level": 3,
-    "sellPrice": 3,
+    "sellPrice": 11,
     "tier": 1,
-    "xp": 9,
+    "reward": 37,
+    "xp": 4,
     "growSeconds": 28800
   },
   {
@@ -69,12 +74,13 @@
     "name": "Amendoim",
     "category": "sementes",
     "currency": "coins",
-    "price": 100,
+    "price": 135,
     "description": "Vagens de casca rugosa guardam os grãos debaixo da terra.",
     "level": 4,
-    "sellPrice": 5,
+    "sellPrice": 34,
     "tier": 1,
-    "xp": 20,
+    "reward": 112,
+    "xp": 7,
     "growSeconds": 72000
   },
   {
@@ -82,12 +88,13 @@
     "name": "Trigo",
     "category": "sementes",
     "currency": "coins",
-    "price": 60,
+    "price": 45,
     "description": "As hastes altas ficam douradas quando as espigas amadurecem.",
     "level": 3,
-    "sellPrice": 3,
+    "sellPrice": 11,
     "tier": 1,
-    "xp": 7,
+    "reward": 36,
+    "xp": 2,
     "growSeconds": 21600
   },
   {
@@ -95,12 +102,13 @@
     "name": "Arroz",
     "category": "sementes",
     "currency": "coins",
-    "price": 120,
+    "price": 360,
     "description": "As espigas douradas se curvam com o peso dos grãos.",
     "level": 10,
-    "sellPrice": 6,
+    "sellPrice": 90,
     "tier": 2,
-    "xp": 42,
+    "reward": 243,
+    "xp": 17,
     "growSeconds": 144000
   },
   {
@@ -108,12 +116,13 @@
     "name": "Morango",
     "category": "sementes",
     "currency": "coins",
-    "price": 150,
+    "price": 165,
     "description": "Frutos pequenos e vermelhos crescem rente ao chão.",
     "level": 8,
-    "sellPrice": 7,
+    "sellPrice": 41,
     "tier": 1,
-    "xp": 25,
+    "reward": 139,
+    "xp": 13,
     "growSeconds": 100800
   },
   {
@@ -121,12 +130,13 @@
     "name": "Abóbora",
     "category": "sementes",
     "currency": "coins",
-    "price": 160,
+    "price": 220,
     "description": "Folhas largas abrigam a abóbora alaranjada.",
     "level": 13,
-    "sellPrice": 8,
+    "sellPrice": 55,
     "tier": 2,
-    "xp": 21,
+    "reward": 146,
+    "xp": 8,
     "growSeconds": 64800
   },
   {
@@ -134,12 +144,13 @@
     "name": "Melancia",
     "category": "sementes",
     "currency": "coins",
-    "price": 160,
+    "price": 250,
     "description": "Casca riscada e polpa vermelha para o pomar de chão.",
     "level": 9,
-    "sellPrice": 8,
+    "sellPrice": 63,
     "tier": 1,
-    "xp": 31,
+    "reward": 206,
+    "xp": 15,
     "growSeconds": 129600
   },
   {
@@ -150,9 +161,10 @@
     "price": 150,
     "description": "As estacas já vêm com o plantio. A videira se espalha pelos fios e dá cachos roxos.",
     "level": 16,
-    "sellPrice": 7,
+    "sellPrice": 38,
     "tier": 2,
-    "xp": 19,
+    "reward": 99,
+    "xp": 7,
     "growSeconds": 43200
   },
   {
@@ -163,9 +175,10 @@
     "price": 30,
     "description": "Pacote de 15 sementes raras. Cada plantio usa uma unidade do caderno.",
     "level": 33,
-    "sellPrice": 1,
+    "sellPrice": 750,
     "tier": 4,
-    "xp": 135,
+    "reward": 1894,
+    "xp": 101,
     "growSeconds": 432000,
     "packSize": 15
   },
@@ -174,100 +187,100 @@
     "name": "Galinha Caipira",
     "category": "animais",
     "currency": "coins",
-    "price": 2380,
+    "price": 2600,
     "description": "Põe um ovo no ninho.",
-    "level": 5,
-    "sellPrice": 2
+    "level": 3,
+    "sellPrice": 650
   },
   {
     "id": "galinha-branca",
     "name": "Galinha Leghorn Branca",
     "category": "animais",
     "currency": "coins",
-    "price": 3100,
+    "price": 2900,
     "description": "Põe um ovo no ninho.",
-    "level": 3,
-    "sellPrice": 8
+    "level": 5,
+    "sellPrice": 725
   },
   {
     "id": "porco",
     "name": "Porquinho da grota",
     "category": "animais",
     "currency": "coins",
-    "price": 3000,
+    "price": 3100,
     "description": "Fareja uma trufa.",
-    "level": 3,
-    "sellPrice": 6
+    "level": 6,
+    "sellPrice": 775
   },
   {
     "id": "vaca",
     "name": "Vaca Girolando",
     "category": "animais",
     "currency": "coins",
-    "price": 3500,
+    "price": 3250,
     "description": "Produz um balde de leite.",
     "level": 7,
-    "sellPrice": 7
+    "sellPrice": 813
   },
   {
     "id": "carneiro",
     "name": "Carneiro de lã clara",
     "category": "animais",
     "currency": "coins",
-    "price": 3300,
+    "price": 3700,
     "description": "Produz um novelo de lã.",
     "level": 11,
-    "sellPrice": 5
+    "sellPrice": 925
   },
   {
     "id": "cavalo",
     "name": "Cavalo Mangalarga Marchador",
     "category": "animais",
     "currency": "coins",
-    "price": 4300,
+    "price": 5400,
     "description": "Faz fretes. Com uma égua, gera potros.",
     "level": 25,
-    "sellPrice": 5
+    "sellPrice": 1350
   },
   {
     "id": "egua",
     "name": "Égua Mangalarga Marchador",
     "category": "animais",
     "currency": "coins",
-    "price": 5500,
+    "price": 5700,
     "description": "Com um cavalo, dá um potro em 7 a 14 dias.",
-    "level": 25,
-    "sellPrice": 6
+    "level": 26,
+    "sellPrice": 1425
   },
   {
     "id": "nelore",
     "name": "Vaca Nelore",
     "category": "animais",
     "currency": "coins",
-    "price": 4000,
+    "price": 3450,
     "description": "Dá leite. Com um boi, gera bezerros.",
     "level": 9,
-    "sellPrice": 12
+    "sellPrice": 863
   },
   {
     "id": "holandesa",
     "name": "Vaca Holandesa",
     "category": "animais",
     "currency": "coins",
-    "price": 4800,
+    "price": 3900,
     "description": "Dá leite. Com um boi, gera bezerros.",
     "level": 12,
-    "sellPrice": 16
+    "sellPrice": 975
   },
   {
     "id": "boi",
     "name": "Boi Nelore",
     "category": "animais",
     "currency": "coins",
-    "price": 3600,
+    "price": 3000,
     "description": "Com uma vaca, dá um bezerro em 7 a 14 dias.",
     "level": 10,
-    "sellPrice": 14
+    "sellPrice": 750
   },
   {
     "id": "pintinho",
@@ -309,40 +322,40 @@
     "name": "Macieira da serra",
     "category": "arvores",
     "currency": "coins",
-    "price": 320,
+    "price": 1350,
     "description": "Uma copa abaulada salpicada de maçãs.",
     "level": 5,
-    "sellPrice": 7
+    "sellPrice": 338
   },
   {
     "id": "bananeira",
     "name": "Bananeira do quintal",
     "category": "arvores",
     "currency": "coins",
-    "price": 352,
+    "price": 1450,
     "description": "Folhas compridas fazem sombra sobre o cacho.",
     "level": 7,
-    "sellPrice": 3
+    "sellPrice": 363
   },
   {
     "id": "cerejeira",
     "name": "Cerejeira do terreiro",
     "category": "arvores",
     "currency": "coins",
-    "price": 495,
+    "price": 1800,
     "description": "Os frutos rubros aparecem entre pares de folhas.",
     "level": 13,
-    "sellPrice": 4
+    "sellPrice": 450
   },
   {
     "id": "poco",
     "name": "Poço de cantaria",
     "category": "construcoes",
     "currency": "coins",
-    "price": 1800,
-    "description": "Um aro de pedra contorna a boca do poço.",
+    "price": 2500,
+    "description": "Água boa para a horta. As encomendas sorteadas depois da obra pagam 10% a mais em moedas.",
     "level": 3,
-    "sellPrice": 4
+    "sellPrice": 625
   },
   {
     "id": "galinheiro",
@@ -352,37 +365,37 @@
     "price": 7500,
     "description": "Arraste até 9 galinhas adultas para o galinheiro. Cada uma acumula até 3 ciclos de ovos, mesmo com o jogo fechado.",
     "level": 3,
-    "sellPrice": 120
+    "sellPrice": 1875
   },
   {
     "id": "moinho",
     "name": "Moinho da colina",
     "category": "construcoes",
     "currency": "coins",
-    "price": 8000,
-    "description": "Pás largas recortam o céu acima do telhado.",
+    "price": 30000,
+    "description": "Farinha para a freguesia. Abre mais uma vaga de encomenda na feira.",
     "level": 14,
-    "sellPrice": 12
+    "sellPrice": 7500
   },
   {
     "id": "celeiro",
     "name": "Celeiro do terreiro",
     "category": "construcoes",
     "currency": "coins",
-    "price": 21000,
-    "description": "Portas largas e telhado alto dão forma ao velho celeiro.",
+    "price": 20000,
+    "description": "Ocupa dois quadrados e abriga até 18 animais.",
     "level": 15,
-    "sellPrice": 14
+    "sellPrice": 5000
   },
   {
     "id": "cabana",
     "name": "Cabana de taipa",
     "category": "construcoes",
     "currency": "coins",
-    "price": 16000,
-    "description": "Paredes de terra e um telhado baixo compõem o abrigo.",
+    "price": 45000,
+    "description": "Um pouso para os fregueses. Abre mais uma vaga de encomenda na feira.",
     "level": 18,
-    "sellPrice": 9
+    "sellPrice": 11250
   },
   {
     "id": "curral",
@@ -392,87 +405,87 @@
     "price": 38000,
     "description": "Ocupa 2 × 2 quadrados. Abriga até 36 animais.",
     "level": 19,
-    "sellPrice": 3800
+    "sellPrice": 9500
   },
   {
     "id": "estabulo",
     "name": "Estábulo da baixada",
     "category": "construcoes",
     "currency": "coins",
-    "price": 27000,
-    "description": "Acompanhe os equinos e recolha os fretes disponíveis.",
+    "price": 20000,
+    "description": "Ocupa dois quadrados e abriga até 18 animais.",
     "level": 20,
-    "sellPrice": 12
+    "sellPrice": 5000
   },
   {
     "id": "oficina",
     "name": "Oficina do remendo",
     "category": "construcoes",
     "currency": "coins",
-    "price": 38000,
-    "description": "A bancada junto à porta guarda as marcas do trabalho.",
+    "price": 120000,
+    "description": "Com as máquinas reguladas, cada tambor de gasolina rende 12 galões em vez de 8.",
     "level": 30,
-    "sellPrice": 9
+    "sellPrice": 30000
   },
   {
     "id": "cerca",
     "name": "Cerca de lascas",
     "category": "decoracoes",
-    "currency": "greenCoins",
-    "price": 1,
-    "description": "Duas travessas unem lascas de madeira rústica.",
+    "currency": "coins",
+    "price": 40,
+    "description": "Cada peça cobre uma célula. Escolha onde colocar e monte o cercado.",
     "level": 1,
-    "sellPrice": 1
+    "sellPrice": 10
   },
   {
     "id": "caminho",
     "name": "Caminho de pedras",
     "category": "decoracoes",
     "currency": "coins",
-    "price": 2,
+    "price": 25,
     "description": "Escolha um espaço livre. Cada peça cobre uma célula e permite a passagem.",
     "level": 1,
-    "sellPrice": 1
+    "sellPrice": 6
   },
   {
     "id": "feno",
     "name": "Fardo de feno",
     "category": "decoracoes",
     "currency": "coins",
-    "price": 2,
+    "price": 60,
     "description": "Palha seca atada com voltas de corda.",
     "level": 2,
-    "sellPrice": 1
+    "sellPrice": 15
   },
   {
     "id": "fogueira",
     "name": "Fogueira do arraial",
     "category": "decoracoes",
     "currency": "coins",
-    "price": 7,
+    "price": 800,
     "description": "Lenha disposta em roda para a noite de festa.",
     "level": 6,
-    "sellPrice": 3
+    "sellPrice": 200
   },
   {
     "id": "lagoa",
     "name": "Lagoa do brejo",
     "category": "decoracoes",
-    "currency": "greenCoins",
-    "price": 6,
+    "currency": "coins",
+    "price": 8000,
     "description": "Uma margem baixa de capim cerca a água parada.",
     "level": 22,
-    "sellPrice": 3
+    "sellPrice": 2000
   },
   {
     "id": "adubo",
     "name": "Adubo",
     "category": "insumos",
     "currency": "greenCoins",
-    "price": 1,
+    "price": 3,
     "description": "9 doses por saco. Antes de plantar, use 1 dose por canteiro para colher 13 unidades em vez de 10.",
     "level": 4,
-    "sellPrice": 1
+    "sellPrice": 1125
   },
   {
     "id": "gasolina",
@@ -480,22 +493,24 @@
     "category": "insumos",
     "currency": "greenCoins",
     "price": 1,
-    "coinPrice": 350,
-    "description": "1 galão por passada de máquina.",
-    "level": 14,
-    "sellPrice": 1
+    "coinPrice": 1200,
+    "description": "Tambor com 8 galões. Cada passada de máquina usa 1 galão.",
+    "level": 11,
+    "sellPrice": 35,
+    "packSize": 8
   },
   {
     "id": "abacaxi",
     "name": "Abacaxi",
     "category": "sementes",
     "currency": "coins",
-    "price": 180,
+    "price": 360,
     "description": "Semente de abacaxi para canteiros preparados.",
     "level": 9,
-    "sellPrice": 9,
+    "sellPrice": 90,
     "tier": 1,
-    "xp": 39,
+    "reward": 299,
+    "xp": 17,
     "growSeconds": 172800
   },
   {
@@ -503,12 +518,13 @@
     "name": "Framboesa",
     "category": "sementes",
     "currency": "coins",
-    "price": 200,
+    "price": 490,
     "description": "Semente de framboesa para canteiros preparados.",
     "level": 14,
-    "sellPrice": 10,
+    "sellPrice": 123,
     "tier": 2,
-    "xp": 50,
+    "reward": 326,
+    "xp": 23,
     "growSeconds": 172800
   },
   {
@@ -516,12 +532,13 @@
     "name": "Semente Mutante",
     "category": "sementes",
     "currency": "greenCoins",
-    "price": 40,
-    "description": "Uma semente por plantio. A planta amadurece em três dias.",
+    "price": 3,
+    "description": "Uma semente por plantio. Rende bem mais que as culturas do mesmo nível e amadurece em três dias.",
     "level": 18,
-    "sellPrice": 6,
+    "sellPrice": 1125,
     "tier": 4,
-    "xp": 97,
+    "reward": 1166,
+    "xp": 47,
     "growSeconds": 259200
   },
   {
@@ -529,12 +546,13 @@
     "name": "Amora",
     "category": "sementes",
     "currency": "coins",
-    "price": 210,
+    "price": 730,
     "description": "Semente de amora para canteiros preparados.",
     "level": 17,
-    "sellPrice": 10,
+    "sellPrice": 183,
     "tier": 2,
-    "xp": 60,
+    "reward": 487,
+    "xp": 26,
     "growSeconds": 216000
   },
   {
@@ -542,12 +560,13 @@
     "name": "Melão",
     "category": "sementes",
     "currency": "coins",
-    "price": 200,
+    "price": 270,
     "description": "Semente de melão para canteiros preparados.",
     "level": 11,
-    "sellPrice": 10,
+    "sellPrice": 68,
     "tier": 2,
-    "xp": 26,
+    "reward": 178,
+    "xp": 10,
     "growSeconds": 86400
   },
   {
@@ -555,12 +574,13 @@
     "name": "Maracujá",
     "category": "sementes",
     "currency": "coins",
-    "price": 220,
+    "price": 290,
     "description": "O maracujazeiro sobe pelos fios entre as estacas. Depois das flores, vêm os frutos amarelos.",
     "level": 10,
-    "sellPrice": 11,
+    "sellPrice": 73,
     "tier": 2,
-    "xp": 38,
+    "reward": 194,
+    "xp": 18,
     "growSeconds": 129600
   },
   {
@@ -568,12 +588,13 @@
     "name": "Acerola",
     "category": "sementes",
     "currency": "coins",
-    "price": 350,
+    "price": 3550,
     "description": "Semente de acerola para canteiros preparados.",
     "level": 45,
-    "sellPrice": 17,
+    "sellPrice": 888,
     "tier": 3,
-    "xp": 146,
+    "reward": 1973,
+    "xp": 97,
     "growSeconds": 518400
   },
   {
@@ -581,12 +602,13 @@
     "name": "Tulipa",
     "category": "sementes",
     "currency": "coins",
-    "price": 400,
+    "price": 560,
     "description": "As flores abrem em dois dias. A colheita permanece disponível por mais um dia.",
     "level": 15,
-    "sellPrice": 20,
+    "sellPrice": 140,
     "tier": 2,
-    "xp": 47,
+    "reward": 376,
+    "xp": 20,
     "growSeconds": 172800
   },
   {
@@ -594,62 +616,63 @@
     "name": "Mangueira",
     "category": "arvores",
     "currency": "coins",
-    "price": 392,
+    "price": 1500,
     "description": "Mangas douradas amadurecem entre folhas compridas.",
     "level": 8,
-    "sellPrice": 9
+    "sellPrice": 375
   },
   {
     "id": "coqueiro",
     "name": "Coqueiro",
     "category": "arvores",
     "currency": "coins",
-    "price": 424,
+    "price": 1750,
     "description": "Cocos verdes crescem sob as palmas.",
     "level": 12,
-    "sellPrice": 11
+    "sellPrice": 438
   },
   {
     "id": "cajueiro",
     "name": "Cajueiro",
     "category": "arvores",
     "currency": "coins",
-    "price": 580,
+    "price": 2100,
     "description": "Cajus vermelhos com uma castanha na ponta.",
     "level": 18,
-    "sellPrice": 16
+    "sellPrice": 525
   },
   {
     "id": "cajazeira",
     "name": "Cajazeira",
     "category": "arvores",
     "currency": "coins",
-    "price": 570,
+    "price": 2400,
     "description": "Cachos de cajás amarelos perfumam o pomar.",
     "level": 24,
-    "sellPrice": 22
+    "sellPrice": 600
   },
   {
     "id": "goiabeira",
     "name": "Goiabeira",
     "category": "arvores",
     "currency": "coins",
-    "price": 532,
+    "price": 2600,
     "description": "Goiabas de polpa rosada crescem na copa.",
     "level": 28,
-    "sellPrice": 12
+    "sellPrice": 650
   },
   {
     "id": "kiwi",
     "name": "Kiwi",
     "category": "sementes",
     "currency": "coins",
-    "price": 300,
+    "price": 1650,
     "description": "Os ramos do kiwi se apoiam nas estacas. Os frutos pendem sob as folhas redondas.",
     "level": 35,
-    "sellPrice": 15,
+    "sellPrice": 413,
     "tier": 3,
-    "xp": 105,
+    "reward": 915,
+    "xp": 58,
     "growSeconds": 302400
   },
   {
@@ -657,12 +680,13 @@
     "name": "Abóbora Gigante",
     "category": "sementes",
     "currency": "coins",
-    "price": 1160,
+    "price": 1700,
     "description": "Amadurece em quatro dias. Você tem mais dois dias para colher.",
     "level": 25,
-    "sellPrice": 58,
+    "sellPrice": 425,
     "tier": 3,
-    "xp": 113,
+    "reward": 942,
+    "xp": 48,
     "growSeconds": 345600
   },
   {
@@ -670,12 +694,13 @@
     "name": "Lichia",
     "category": "sementes",
     "currency": "coins",
-    "price": 300,
+    "price": 1450,
     "description": "Os cachos de frutos rosados amadurecem em três dias.",
     "level": 30,
-    "sellPrice": 15,
+    "sellPrice": 363,
     "tier": 3,
-    "xp": 100,
+    "reward": 809,
+    "xp": 41,
     "growSeconds": 259200
   },
   {
@@ -683,12 +708,13 @@
     "name": "Carambola",
     "category": "sementes",
     "currency": "coins",
-    "price": 420,
+    "price": 2950,
     "description": "Frutos dourados em forma de estrela amadurecem em sete dias.",
     "level": 40,
-    "sellPrice": 21,
+    "sellPrice": 738,
     "tier": 3,
-    "xp": 192,
+    "reward": 1641,
+    "xp": 132,
     "growSeconds": 604800
   },
   {
@@ -696,72 +722,73 @@
     "name": "Arador ×9",
     "category": "maquinas",
     "currency": "coins",
-    "price": 485000,
+    "price": 160000,
     "description": "Prepara a terra após a colheita.",
     "level": 21,
-    "sellPrice": 242500
+    "sellPrice": 80000
   },
   {
     "id": "colheitadeira",
     "name": "Colheitadeira ×9",
     "category": "maquinas",
     "currency": "coins",
-    "price": 525000,
+    "price": 480000,
     "description": "Recolhe as safras maduras.",
     "level": 29,
-    "sellPrice": 262500
+    "sellPrice": 240000
   },
   {
     "id": "arador-4",
     "name": "Arador ×4",
     "category": "maquinas",
     "currency": "coins",
-    "price": 150000,
+    "price": 60000,
     "level": 11,
     "description": "Prepara a terra após a colheita.",
-    "sellPrice": 75000
+    "sellPrice": 30000
   },
   {
     "id": "colheitadeira-4",
     "name": "Colheitadeira ×4",
     "category": "maquinas",
     "currency": "coins",
-    "price": 170000,
+    "price": 150000,
     "level": 17,
     "description": "Recolhe as safras maduras.",
-    "sellPrice": 85000
+    "sellPrice": 75000
   },
   {
     "id": "fertilizador",
     "name": "Fertilizador ×9",
     "category": "maquinas",
     "currency": "coins",
-    "price": 360000,
+    "price": 240000,
     "level": 25,
     "description": "Aduba canteiros vazios antes do plantio. Usa 1 dose por canteiro.",
-    "sellPrice": 180000
+    "sellPrice": 120000
   },
   {
     "id": "fertilizador-4",
     "name": "Fertilizador ×4",
     "category": "maquinas",
     "currency": "coins",
-    "price": 107500,
+    "price": 80000,
     "level": 14,
     "description": "Aduba canteiros vazios antes do plantio. Usa 1 dose por canteiro.",
-    "sellPrice": 53750
+    "sellPrice": 40000
   },
   {
     "id": "girassol",
     "name": "Girassol",
     "category": "sementes",
     "currency": "coins",
-    "price": 160,
+    "price": 250,
     "description": "Flores douradas de miolo castanho.",
     "level": 12,
-    "sellPrice": 8,
+    "sellPrice": 63,
     "tier": 2,
-    "xp": 27,
+    "reward": 165,
+    "xp": 12,
     "growSeconds": 86400
   },
   {
@@ -769,12 +796,13 @@
     "name": "Copo de Leite",
     "category": "sementes",
     "currency": "coins",
-    "price": 280,
+    "price": 1250,
     "description": "Uma flor branca envolve a espiga dourada.",
     "level": 28,
-    "sellPrice": 14,
+    "sellPrice": 313,
     "tier": 3,
-    "xp": 101,
+    "reward": 693,
+    "xp": 45,
     "growSeconds": 259200
   },
   {
@@ -782,12 +810,13 @@
     "name": "Couve",
     "category": "sementes",
     "currency": "coins",
-    "price": 90,
+    "price": 25,
     "description": "Folhas largas de nervuras claras, boas para acompanhar a feijoada.",
     "level": 5,
-    "sellPrice": 4,
+    "sellPrice": 6,
     "tier": 1,
-    "xp": 5,
+    "reward": 21,
+    "xp": 2,
     "growSeconds": 14400
   },
   {
@@ -795,12 +824,13 @@
     "name": "Quiabo",
     "category": "sementes",
     "currency": "coins",
-    "price": 110,
+    "price": 50,
     "description": "Depois da flor amarela, o quiabo cresce com a ponta para cima.",
     "level": 6,
-    "sellPrice": 5,
+    "sellPrice": 13,
     "tier": 1,
-    "xp": 7,
+    "reward": 41,
+    "xp": 2,
     "growSeconds": 21600
   },
   {
@@ -808,12 +838,13 @@
     "name": "Batata-doce",
     "category": "sementes",
     "currency": "coins",
-    "price": 130,
+    "price": 160,
     "description": "Ramas rasteiras escondem raízes de casca roxa e polpa doce.",
     "level": 7,
-    "sellPrice": 6,
+    "sellPrice": 40,
     "tier": 1,
-    "xp": 22,
+    "reward": 133,
+    "xp": 10,
     "growSeconds": 86400
   },
   {
@@ -821,12 +852,13 @@
     "name": "Mandioca",
     "category": "sementes",
     "currency": "coins",
-    "price": 150,
+    "price": 290,
     "description": "É aipim, é macaxeira. Da raiz também saem a farinha e a goma de tapioca.",
     "level": 8,
-    "sellPrice": 7,
+    "sellPrice": 73,
     "tier": 1,
-    "xp": 33,
+    "reward": 245,
+    "xp": 14,
     "growSeconds": 144000
   },
   {
@@ -834,12 +866,13 @@
     "name": "Maxixe",
     "category": "sementes",
     "currency": "coins",
-    "price": 160,
+    "price": 115,
     "description": "Frutos verdes de casca espinhosa, estrelas da maxixada.",
     "level": 12,
-    "sellPrice": 8,
+    "sellPrice": 29,
     "tier": 2,
-    "xp": 20,
+    "reward": 77,
+    "xp": 7,
     "growSeconds": 43200
   },
   {
@@ -847,12 +880,13 @@
     "name": "Chuchu",
     "category": "sementes",
     "currency": "coins",
-    "price": 180,
+    "price": 195,
     "description": "Na ramada, os chuchus pendem entre folhas e gavinhas.",
     "level": 14,
-    "sellPrice": 9,
+    "sellPrice": 49,
     "tier": 2,
-    "xp": 25,
+    "reward": 130,
+    "xp": 12,
     "growSeconds": 72000
   },
   {
@@ -860,12 +894,13 @@
     "name": "Jiló",
     "category": "sementes",
     "currency": "coins",
-    "price": 200,
+    "price": 170,
     "description": "O jiló é colhido ainda verde e tem um amargor marcante.",
     "level": 16,
-    "sellPrice": 10,
+    "sellPrice": 43,
     "tier": 2,
-    "xp": 22,
+    "reward": 113,
+    "xp": 10,
     "growSeconds": 57600
   },
   {
@@ -873,12 +908,13 @@
     "name": "Pimenta-malagueta",
     "category": "sementes",
     "currency": "coins",
-    "price": 240,
+    "price": 370,
     "description": "Pequena e ardida, a pimenta passa do verde ao vermelho no pé.",
     "level": 19,
-    "sellPrice": 12,
+    "sellPrice": 93,
     "tier": 2,
-    "xp": 32,
+    "reward": 246,
+    "xp": 17,
     "growSeconds": 108000
   },
   {
@@ -886,12 +922,13 @@
     "name": "Inhame",
     "category": "sementes",
     "currency": "coins",
-    "price": 300,
+    "price": 1050,
     "description": "Sob as folhas grandes, a terra guarda um inhame de casca marrom.",
     "level": 26,
-    "sellPrice": 15,
+    "sellPrice": 263,
     "tier": 3,
-    "xp": 101,
+    "reward": 584,
+    "xp": 48,
     "growSeconds": 259200
   },
   {
@@ -899,12 +936,13 @@
     "name": "Taioba",
     "category": "sementes",
     "currency": "coins",
-    "price": 340,
+    "price": 830,
     "description": "Folhas enormes em forma de coração se abrem na ponta de talos compridos.",
     "level": 32,
-    "sellPrice": 17,
+    "sellPrice": 208,
     "tier": 3,
-    "xp": 76,
+    "reward": 460,
+    "xp": 37,
     "growSeconds": 172800
   },
   {
@@ -912,12 +950,13 @@
     "name": "Rabanete",
     "category": "sementes",
     "currency": "coins",
-    "price": 20,
+    "price": 5,
     "description": "Raiz vermelha de polpa branca e sabor picante.",
     "level": 2,
     "sellPrice": 1,
     "tier": 1,
-    "xp": 2,
+    "reward": 6,
+    "xp": 1,
     "growSeconds": 3600
   },
   {
@@ -925,12 +964,13 @@
     "name": "Alface",
     "category": "sementes",
     "currency": "coins",
-    "price": 30,
+    "price": 15,
     "description": "Folhas claras e crocantes formam uma roseta.",
     "level": 3,
-    "sellPrice": 1,
+    "sellPrice": 4,
     "tier": 1,
-    "xp": 3,
+    "reward": 12,
+    "xp": 1,
     "growSeconds": 7200
   },
   {
@@ -938,12 +978,13 @@
     "name": "Beterraba",
     "category": "sementes",
     "currency": "coins",
-    "price": 40,
+    "price": 20,
     "description": "Raiz roxa de sabor adocicado.",
     "level": 4,
-    "sellPrice": 1,
+    "sellPrice": 5,
     "tier": 1,
-    "xp": 4,
+    "reward": 18,
+    "xp": 1,
     "growSeconds": 10800
   },
   {
@@ -951,59 +992,59 @@
     "name": "Cultivador ×4",
     "category": "maquinas",
     "currency": "coins",
-    "price": 165000,
+    "price": 150000,
     "level": 16,
     "description": "Prepara e semeia a terra.",
-    "sellPrice": 82500
+    "sellPrice": 75000
   },
   {
     "id": "cultivador",
     "name": "Cultivador ×9",
     "category": "maquinas",
     "currency": "coins",
-    "price": 510000,
+    "price": 480000,
     "level": 27,
     "description": "Prepara e semeia a terra.",
-    "sellPrice": 255000
+    "sellPrice": 240000
   },
   {
     "id": "arador-16",
     "name": "Arador ×16",
     "category": "maquinas",
     "currency": "coins",
-    "price": 860000,
+    "price": 400000,
     "level": 34,
     "description": "Prepara a terra após a colheita.",
-    "sellPrice": 430000
+    "sellPrice": 200000
   },
   {
     "id": "fertilizador-16",
     "name": "Fertilizador ×16",
     "category": "maquinas",
     "currency": "coins",
-    "price": 640000,
+    "price": 600000,
     "level": 37,
     "description": "Usa 1 dose por canteiro vazio.",
-    "sellPrice": 320000
+    "sellPrice": 300000
   },
   {
     "id": "cultivador-16",
     "name": "Cultivador ×16",
     "category": "maquinas",
     "currency": "coins",
-    "price": 930000,
+    "price": 1400000,
     "level": 40,
     "description": "Prepara e semeia a terra.",
-    "sellPrice": 465000
+    "sellPrice": 700000
   },
   {
     "id": "colheitadeira-16",
     "name": "Colheitadeira ×16",
     "category": "maquinas",
     "currency": "coins",
-    "price": 990000,
+    "price": 1400000,
     "level": 43,
     "description": "Recolhe as safras maduras.",
-    "sellPrice": 495000
+    "sellPrice": 700000
   }
 ]

@@ -131,10 +131,10 @@ class Plant extends Entity<PlantedPlot> {
       return [
         `Agora (50%) · ${Math.floor(coins / 2)} moedas`,
         `Em ${harvestCountdown(Date.parse(plot.readyAt) - now)} (100%) · ${harvestUnits(plot.fertilized)} × ${crop.payout} = ${coins} moedas`,
-        `${crop.xp} XP em ambos os casos. Colher agora encerra a safra.`,
+        `${crop.xp} XP em ambos os casos. Colher agora encerra a safra sem cesta para a feira.`,
       ];
     const reward = visiting
-      ? `Recompensa · ${coins} moedas para o dono · ${crop.xp} XP cada`
+      ? `Recompensa · ${coins} moedas para o dono · ${crop.xp} XP cada, até o seu limite do dia`
       : `Recompensa · ${coins} moedas · ${crop.xp} XP`;
     const lines = [
       `Colheita em ${harvestCountdown(Date.parse(plot.readyAt) - now)}`,
@@ -204,7 +204,7 @@ class ProducingObject extends Entity<WorldObject> {
     }
     if (visiting)
       lines.push(
-        `Você e o dono ganham ${p.xp} XP cada. O dono recebe os produtos e as moedas.`,
+        `Você e o dono ganham ${p.xp} XP cada, até o seu limite do dia. O dono recebe os produtos e as moedas.`,
       );
     if (ready)
       lines.push(

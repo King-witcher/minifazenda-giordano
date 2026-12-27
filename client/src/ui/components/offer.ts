@@ -1,6 +1,7 @@
 import { requiredElement } from "@platform/components/index";
 import { type Item, machineSide, walletName } from "../../entities/model.ts";
 import { duration } from "../../systems/farming/crops.ts";
+import { isSeedPack } from "../../systems/inventory/items.ts";
 import { currencyIcon } from "../hud/currency.ts";
 import { markLocked } from "../hud/hud.ts";
 import { drawItem } from "./item-art.ts";
@@ -75,27 +76,16 @@ export function displayOffer(
     }
     requiredElement(stats, "b").textContent = String(item.xp);
     requiredElement(stats, "time").textContent = duration(item.growSeconds);
-    const bonus = 2 * Math.floor(item.level / 10);
-    if (
-      bonus &&
-      (item.category === "sementes" || item.category === "arvores")
-    ) {
-      const reward = requiredElement(stats, ".offer-reward");
-      reward.setAttribute(
-        "aria-description",
-        `Inclui ${bonus}% de bônus pelo nível de desbloqueio`,
-      );
-    }
     requiredElement(stats, ".offer-reward").textContent =
       item.reward.toLocaleString("pt-BR") +
       (item.category === "sementes" ? " moedas/un." : "");
   } else {
     stats.textContent = item.description ?? "";
     const resale = document.createElement("b");
-    resale.textContent = `Revenda por ${item.sellPrice} ${item.sellPrice === 1 ? "moeda" : "moedas"}`;
+    resale.textContent = `Revenda por ${item.sellPrice?.toLocaleString("pt-BR")} moedas`;
     stats.append(resale);
   }
-  if ((item.packSize ?? 1) > 1) {
+  if (isSeedPack(item)) {
     const detail = document.createElement("b");
     detail.className = "pack-size";
     detail.textContent = `Pacote de ${item.packSize} sementes`;

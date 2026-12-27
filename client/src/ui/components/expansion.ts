@@ -5,10 +5,7 @@ import { initialWorld } from "../../systems/farming/crops.ts";
 import type { OpenPanel } from "./panels.ts";
 import "./expansion.css";
 
-import {
-  coinsPerCell,
-  expansionStep,
-} from "../../systems/construction/expansion.ts";
+import { expansionStep } from "../../systems/construction/expansion.ts";
 
 const amount = new Intl.NumberFormat("pt-BR");
 
@@ -19,8 +16,8 @@ export function chooseExpansion(
     const body = open(
       "expansion",
       `Expandir para ${name.toLowerCase()}`,
-      `<p><b>+${price.cells} quadrados</b> · ${coinsPerCell} moedas por quadrado.</p>
-       <p>Escolha como pagar pela faixa inteira.</p>`,
+      `<p><b>+${price.cells} quadrados</b> · ${amount.format(price.coins / price.cells)} moedas por quadrado.</p>
+       <p>Escolha como pagar pela faixa inteira. O quadrado encarece 1.000 moedas a cada expansão.</p>`,
     );
     for (const currency of ["coins", "greenCoins"] as const) {
       const button = document.createElement("button");

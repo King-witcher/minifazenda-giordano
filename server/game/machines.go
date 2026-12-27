@@ -18,6 +18,9 @@ func (f *Farm) harvestCrop(p *Plot, early bool) {
 	coins := rule.reward * economy.HarvestUnits(p.Fertilized)
 	if early {
 		coins /= 2
+	} else {
+		// Uma safra madura também separa uma cesta para as encomendas da feira.
+		f.Products[*p.Crop]++
 	}
 	f.Coins += coins
 	f.AwardXP(rule.xp)

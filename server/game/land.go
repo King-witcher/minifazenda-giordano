@@ -26,15 +26,16 @@ func (f *Farm) expand(c Command) error {
 	if f.level() < 4*(count+1) {
 		return problem.New(409, "level_locked", "Libere uma nova expansão a cada quatro níveis.")
 	}
+	coins, notes := terrain.ExpansionPrice(next.Area()-f.Bounds.Area(), count)
 	var balance *int
 	var cost int
 	switch c.Currency {
 	case "", "greenCoins": // Clientes antigos enviam somente a direção e pagam em notas.
 		balance = &f.GreenCoins
-		cost = 5 + 2*count
+		cost = notes
 	case "coins":
 		balance = &f.Coins
-		cost = (next.Area() - f.Bounds.Area()) * terrain.CoinsPerCell
+		cost = coins
 	default:
 		return problem.New(400, "invalid_currency", "Escolha moedas ou notas para expandir.")
 	}
@@ -280,7 +281,7 @@ func (f *Farm) till(col, row *int) error {
 	return nil
 }
 
-// A primeira compra coloca a peça. As próximas atualizam o grupo na mesma célula.
+// Posição sugerida para a primeira peça de cada tipo.
 var preferredCell = map[string][2]int{
 	"galinha": {3, 4}, "porco": {4, 4}, "vaca": {5, 5}, "cavalo": {5, 4}, "carneiro": {4, 5},
 	"mangueira": {-2, -2}, "coqueiro": {5, -1}, "goiabeira": {-2, 5},
@@ -296,20 +297,13 @@ func (f *Farm) placePurchased(item ShopItem, quantity int, at time.Time) error {
 
 func (f *Farm) placeGroup(item ShopItem, quantity int, at time.Time, col, row *int) error {
 	id := "item-" + item.ID
-	// Cada instalação mantém uma lista independente de moradores.
-	if item.ID == "galinheiro" || item.ID == "curral" {
-		id += "-" + identifier.Hex(8)
+	// Só os produtores antigos chegam em grupo. As demais peças ocupam seu próprio espaço.
+	if !usesQuarter(item.ID) {
 		quantity = 1
 	}
-	explicit := col != nil || row != nil
-	for i, o := range f.Objects {
-		if o.ID == id {
-			if explicit && (col == nil || row == nil || *col != o.Col || *row != o.Row) {
-				return problem.New(409, "group_exists", "Esse item já tem um grupo na fazenda.")
-			}
-			f.Objects[i].Quantity = quantity
-			return nil
-		}
+	taken := slices.ContainsFunc(f.Objects, func(o WorldObject) bool { return o.ID == id })
+	if taken || item.ID == "galinheiro" || item.ID == "curral" {
+		id += "-" + identifier.Hex(8)
 	}
 	o := WorldObject{ID: id, Kind: item.ID, Wide: item.ID == "curral" || item.ID == "celeiro" || item.ID == "estabulo", Blocking: item.Category != "animais", Quantity: quantity}
 	pos, err := f.site(o, preferredCell[item.ID], col, row)
@@ -400,6 +394,8 @@ func (p Plot) stageAt(now time.Time) string {
 // RefreshStages calcula os estágios exibidos no instante do snapshot.
 func (f *Farm) RefreshStages(now time.Time) {
 	f.ExpandPens()
+	f.RefreshOrders(now)
+	f.RefreshHelp(now)
 	for i := range f.Plots {
 		f.Plots[i].Stage = f.Plots[i].stageAt(now)
 	}

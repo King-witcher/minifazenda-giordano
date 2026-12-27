@@ -4,6 +4,7 @@ import (
 	"slices"
 	"time"
 
+	"terreno/farm/server/game/fair"
 	"terreno/farm/server/game/terrain"
 )
 
@@ -13,6 +14,15 @@ type shopCatalog struct {
 	RewardTiers  []rewardTier  `json:"rewardTiers"`
 	Rewards      []levelReward `json:"rewards"`
 	StarterItems []ShopItem    `json:"starterItems"`
+	Fair         fairRules     `json:"fair"`
+}
+
+// Regras que a tela da feira mostra ao jogador.
+type fairRules struct {
+	PrizeEvery    int `json:"prizeEvery"`
+	PrizeNotes    int `json:"prizeNotes"`
+	RefillSeconds int `json:"refillSeconds"`
+	SkipSeconds   int `json:"skipSeconds"`
 }
 
 // ShopCatalog entrega os itens e prêmios exibidos pela loja e pelo caderno.
@@ -21,7 +31,8 @@ func ShopCatalog() shopCatalog {
 	for i := range tiers {
 		tiers[i].Items = slices.Clone(tiers[i].Items)
 	}
-	return shopCatalog{slices.Clone(youngItems), slices.Clone(shopItems), tiers, slices.Clone(levelRewards), slices.Clone(starterItems)}
+	return shopCatalog{slices.Clone(youngItems), slices.Clone(shopItems), tiers, slices.Clone(levelRewards), slices.Clone(starterItems),
+		fairRules{fair.PrizeEvery, fair.PrizeNotes, int(fair.RefillAfter / time.Second), int(fair.ReplaceAfter / time.Second)}}
 }
 
 type cropCatalog struct {

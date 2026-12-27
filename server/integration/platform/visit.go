@@ -87,13 +87,14 @@ func (s *store) Visit(key, id string, command *farm.Command, now time.Time) (Vis
 		if err = v.Farm.Apply(*command, now); err != nil {
 			return err
 		}
-		v.HelperXP = v.Farm.XP - before
-		v.Helper.AwardXP(v.HelperXP)
+		// O dono recebe tudo. O visitante recebe o que ainda cabe no limite do dia.
+		v.Helper.RefreshOrders(now)
+		v.HelperXP = v.Helper.AwardHelp(v.Farm.XP-before, now)
 		v.Helper.Version++
 		if err = storage.Save(ctx, tx, v.Owner.ID, v.Farm); err != nil {
 			return err
 		}
-		_, err = tx.Exec(ctx, "UPDATE farms SET xp=$2,version=$3,green_coins=$4,inventory=$5,level_prizes=$6 WHERE user_id=$1", me, v.Helper.XP, v.Helper.Version, v.Helper.GreenCoins, v.Helper.Inventory, v.Helper.LevelPrizes)
+		_, err = tx.Exec(ctx, "UPDATE farms SET xp=$2,version=$3,green_coins=$4,inventory=$5,level_prizes=$6,help=$7,orders=$8 WHERE user_id=$1", me, v.Helper.XP, v.Helper.Version, v.Helper.GreenCoins, v.Helper.Inventory, v.Helper.LevelPrizes, v.Helper.Help, v.Helper.Orders)
 		return err
 	})
 	if err == nil {

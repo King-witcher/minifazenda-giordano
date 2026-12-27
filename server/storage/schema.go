@@ -52,3 +52,6 @@ var RotatedAnimalsSQL string
 
 //go:embed migrations/023_harvest_window.sql
 var HarvestWindowSQL string
+
+//go:embed migrations/024_fair.sql
+var FairSQL string

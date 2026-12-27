@@ -29,6 +29,7 @@ func (f *Farm) ImportLegacy(now time.Time) error {
 	f.LevelPrizes = []levelPrize{}
 	initializeReadyProducers(f.Objects, now)
 	f.SplitOrchards()
+	f.RefreshOrders(now)
 	return nil
 }
 

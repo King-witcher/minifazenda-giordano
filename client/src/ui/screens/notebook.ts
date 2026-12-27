@@ -16,6 +16,13 @@ import {
 } from "../../entities/model.ts";
 import { stage } from "../../systems/farming/crops.ts";
 import { shopCatalog, shopCategory } from "../../systems/inventory/catalog.ts";
+import {
+  drumGallons,
+  giftQuantity,
+  isCellPiece,
+  isSeedPack,
+} from "../../systems/inventory/items.ts";
+import { productName } from "../../systems/inventory/products.ts";
 import { drawItem, visibleItems } from "../components/item-art.ts";
 import { displayOffer, machineStats } from "../components/offer.ts";
 import type { gamePanels } from "../components/panels.ts";
@@ -57,7 +64,7 @@ export function fieldDesk(
   state: GameState,
   actions: Actions,
   panels: ReturnType<typeof gamePanels>,
-  placePath: (price: number) => void,
+  pickPiece: (item: Item, stored: boolean) => void,
   pickSeed: (id: string) => void,
   pickMachine: (id: string) => void,
   pickFertilizer: () => void,
@@ -87,7 +94,7 @@ export function fieldDesk(
         )
         .map((item) => {
           const seed = item.category === "sementes";
-          const pack = (item.packSize ?? 1) > 1;
+          const pack = isSeedPack(item);
           const looseSeed = seed && !pack;
           const machine = item.category === "maquinas";
           const card = document.createElement("article");
@@ -98,7 +105,7 @@ export function fieldDesk(
           buy.dataset.currency = item.currency;
           let pending = false;
           const fuel = item.coinPrice
-            ? fuelButtons(card, buy, item.coinPrice, item.price)
+            ? fuelButtons(card, buy, item, item.coinPrice)
             : null;
           const update = () => {
             const currency = item.currency,
@@ -201,10 +208,11 @@ export function fieldDesk(
               pickAnimal(item, false);
               return;
             }
-            if (item.id === "caminho") {
-              placePath(item.price);
+            if (isCellPiece(item)) {
+              pickPiece(item, false);
               return;
             }
+            const gallons = drumGallons(item, state.farm?.objects);
             pending = true;
             update();
             try {
@@ -216,7 +224,7 @@ export function fieldDesk(
                   : {}),
               });
               message.textContent = payment
-                ? `1 galão comprado por ${payment.currency === "coins" ? payment.price + " moedas" : greenNotes(payment.price)}.`
+                ? `Tambor com ${gallons} galões comprado por ${payment.currency === "coins" ? payment.price.toLocaleString("pt-BR") + " moedas" : greenNotes(payment.price)}.`
                 : pack
                   ? `${item.name} · ${item.packSize} sementes no caderno. Use Plantar para escolher.`
                   : item.id === "adubo"
@@ -348,6 +356,7 @@ export function fieldDesk(
         <details class="prize-pools">
           <summary>Como funciona o sorteio?</summary>
           <p>A cada nível, primeiro é sorteada a categoria. As chances aparecem em Níveis. Dentro de cada categoria, os presentes têm a mesma chance.</p>
+          <p class="pool-level"></p>
         </details>
         <ol class="prize-history"></ol>
       </div>`,
@@ -372,7 +381,6 @@ export function fieldDesk(
         drawLevels();
         inventoryKey = "";
       }
-      if (!historyPanel.hidden && !pools.childElementCount) drawPools(tiers);
       update();
     }
     const history = requiredElement(body, ".prize-history");
@@ -427,7 +435,21 @@ export function fieldDesk(
     let pending = false;
     let inventoryKey = "";
     let historyKey = "";
-    function drawPools(tiers: Catalog["rewardTiers"]) {
+    let poolsLevel = 0;
+    const paidLevels = () =>
+      new Set(state.farm?.levelPrizes?.map((p) => p.level));
+    // As quantidades crescem com o nível. Mostre as do próximo presente.
+    function drawPools() {
+      const level = levelOf(state.farm?.xp ?? 0);
+      const paid = paidLevels();
+      const reward =
+        rewards.find((r) => r.level > level && !paid.has(r.level)) ??
+        rewards.at(-1);
+      if (!reward || poolsLevel === reward.level) return;
+      poolsLevel = reward.level;
+      requiredElement(pools, ".pool-level").textContent =
+        `Quantidades do nível ${reward.level}. Elas aumentam ao longo dos níveis.`;
+      for (const old of pools.querySelectorAll("[data-tier]")) old.remove();
       for (const pool of tiers) {
         const block = document.createElement("div");
         block.dataset.tier = String(pool.tier);
@@ -437,7 +459,7 @@ export function fieldDesk(
         options.textContent = pool.items
           .map(
             ({ item, quantity }) =>
-              `${quantity} × ${items.get(item)?.name ?? item}`,
+              `${giftQuantity(quantity, items.get(item), reward)} × ${items.get(item)?.name ?? item}`,
           )
           .join(" · ");
         block.append(title, options);
@@ -574,7 +596,9 @@ export function fieldDesk(
         add("place", "Colocar", () =>
           item.category === "animais"
             ? pickAnimal(item, true)
-            : changeInventory("place", item),
+            : isCellPiece(item)
+              ? pickPiece(item, true)
+              : changeInventory("place", item),
         );
       }
       if (item.inventoryOnly) {
@@ -664,7 +688,10 @@ export function fieldDesk(
             (placed.get(object.kind) ?? 0) + object.quantity,
           );
       }
-      if (!historyPanel.hidden) drawHistory(farm?.levelPrizes ?? []);
+      if (!historyPanel.hidden) {
+        drawPools();
+        drawHistory(farm?.levelPrizes ?? []);
+      }
       const key = JSON.stringify([
         owned,
         farm?.youngAnimals,
@@ -681,7 +708,7 @@ export function fieldDesk(
       ]);
       if (key === inventoryKey) return;
       inventoryKey = key;
-      const paid = new Set(farm?.levelPrizes?.map((p) => p.level));
+      const paid = paidLevels();
       const next = rewards.find((r) => r.level > level && !paid.has(r.level));
       for (const n of paid) {
         const row = track.children[n - 1];
@@ -703,18 +730,11 @@ export function fieldDesk(
         heading.textContent = `Nível ${next.level} · +${greenNotes(next.greenCoins)} e 1 presente`;
         preview.replaceChildren(heading, odds(next));
       }
-      const labels = new Map(
-        onFarm.flatMap((o) =>
-          o.production
-            ? [[o.production.product, o.production.label] as const]
-            : [],
-        ),
-      );
       const produce = requiredElement(book, ".products");
       produce.replaceChildren();
       for (const [product, count] of products) {
         const li = document.createElement("li");
-        li.textContent = `${labels.get(product) ?? product} × ${count}`;
+        li.textContent = `${productName(product)} × ${count}`;
         produce.append(li);
       }
       if (!products.length) {
@@ -792,16 +812,17 @@ export function fieldDesk(
 function fuelButtons(
   card: HTMLElement,
   original: HTMLButtonElement,
+  item: Item,
   coins: number,
-  notes: number,
 ) {
+  const notes = item.price;
   card.classList.add("fuel-card");
   const group = document.createElement("div");
   group.className = "fuel-payment";
   group.setAttribute("role", "group");
   group.setAttribute("aria-label", "Pagamento da gasolina");
   requiredElement(card, ".offer-price").replaceWith(group);
-  requiredElement(card, ".offer-stats").textContent = "Comprar 1 galão";
+  const stats = requiredElement(card, ".offer-stats");
   original.remove();
   const notesButton = document.createElement("button");
   notesButton.dataset.buy = "gasolina";
@@ -831,6 +852,8 @@ function fuelButtons(
   return {
     options,
     update(locked: boolean, pending: boolean, state: GameState) {
+      const drum = `Tambor com ${drumGallons(item, state.farm?.objects)} galões`;
+      if (stats.textContent !== drum) stats.textContent = drum;
       for (const { button, currency, label, price } of options) {
         const short = Boolean(
           state.user && (state.farm?.[currency] ?? 0) < price,
@@ -842,7 +865,7 @@ function fuelButtons(
           Boolean(state.user && state.status !== "Sincronizado");
         button.setAttribute(
           "aria-label",
-          `Comprar 1 galão por ${label}${short ? " · saldo insuficiente" : ""}`,
+          `Comprar ${drum.toLowerCase()} por ${label}${short ? " · saldo insuficiente" : ""}`,
         );
       }
     },

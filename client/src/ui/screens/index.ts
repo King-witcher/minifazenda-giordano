@@ -10,6 +10,7 @@ import type {
   Farm,
   FarmCommand,
   GameState,
+  Item,
 } from "../../entities/model.ts";
 import { fertilizerDoses, machineSide } from "../../entities/model.ts";
 import type { FarmActions } from "../../network/contracts.ts";
@@ -32,6 +33,10 @@ import {
   stage,
 } from "../../systems/farming/crops.ts";
 import { isMachine } from "../../systems/farming/mechanization.ts";
+import { helpToday } from "../../systems/interaction/help.ts";
+import { shopCatalog } from "../../systems/inventory/catalog.ts";
+import { readyOrders } from "../../systems/inventory/fair.ts";
+import { piecesLeft } from "../../systems/inventory/items.ts";
 import { chooseExpansion } from "../components/expansion.ts";
 import { gamePanels } from "../components/panels.ts";
 import { milestones } from "../components/rewards.ts";
@@ -72,6 +77,7 @@ export function mountFarm(
     sell: "comprar",
     place: "plantar",
     expand: "pronto",
+    deliverOrder: "comprar",
   };
   const farmActions: FarmActions = {
     ...actions,
@@ -111,6 +117,7 @@ export function mountFarm(
     | ReturnType<typeof import("../components/inspector.ts").inspector>
     | undefined;
   let desk: ReturnType<typeof import("./notebook.ts").fieldDesk> | undefined;
+  let stall: ReturnType<typeof import("./fair.ts").fairStall> | undefined;
   function loadInspector(
     inspector: typeof import("../components/inspector.ts").inspector,
   ) {
@@ -199,11 +206,10 @@ export function mountFarm(
         state,
         farmActions,
         panels,
-        (price) => {
+        (item, stored) => {
           panels.close();
-          setTool("path");
-          el("tool-hint").textContent =
-            `Caminho · clique no chão livre (${price} moedas)`;
+          piece = item;
+          setTool(`piece:${stored ? "place" : "buy"}:${item.id}`);
         },
         pickSeed,
         pickMachine,
@@ -230,6 +236,7 @@ export function mountFarm(
   let lastUser = state.user?.id,
     lastStatus = state.status;
   let giftOnly = false;
+  let piece: Item | undefined;
   let tool: Tool = "walk",
     whole = false,
     previousAvatar = "";
@@ -257,8 +264,14 @@ export function mountFarm(
     pending.add(key);
     try {
       const result = await farmActions.send(cmd);
-      if (result.helperXP && cell && state.visiting?.id === result.owner?.id)
+      const helping =
+        cell && state.visiting && state.visiting.id === result.owner?.id;
+      if (helping && result.helperXP)
         render.showGain({ cell, xp: result.helperXP });
+      else if (helping)
+        notify(
+          `${state.visiting?.name} recebeu a colheita. Seu XP de ajuda volta amanhã.`,
+        );
       else if (message) notify(message);
       return true;
     } catch (error) {
@@ -302,7 +315,21 @@ export function mountFarm(
           ? fertilizerHint()
           : tool === "select"
             ? seedHint()
-            : "";
+            : tool.startsWith("piece:")
+              ? pieceHint()
+              : "";
+  }
+  // Conta as peças que o saldo ou o caderno ainda permitem colocar.
+  function availablePieces(hand: Tool) {
+    if (!piece || !state.farm || hand.split(":")[2] !== piece.id) return 0;
+    return piecesLeft(state.farm, piece, hand.startsWith("piece:place:"));
+  }
+  function pieceHint() {
+    if (!piece) return "";
+    const supply = tool.startsWith("piece:place:")
+      ? `${availablePieces(tool)} no caderno`
+      : `${piece.price.toLocaleString("pt-BR")} ${piece.currency === "coins" ? "moedas" : "notas"} cada`;
+    return `${piece.name} · ${supply} · clique no chão livre · Esc para soltar`;
   }
   function fertilizerHint() {
     const qty = fertilizerDoses(state.farm?.inventory);
@@ -458,7 +485,7 @@ export function mountFarm(
     onMachine(item, { col, row }, crop) {
       if (state.visiting || !canFarm()) return;
       if (!state.farm?.inventory.gasolina) {
-        notify("Sem gasolina. Compre um galão na loja.");
+        notify("Sem gasolina. Compre um tambor na loja.");
         return false;
       }
       return command(
@@ -475,6 +502,17 @@ export function mountFarm(
     },
     prepareSeed,
     reserveFertilizer,
+    reservePiece(hand, queued) {
+      if (!hand.startsWith("piece:")) return true;
+      if (state.visiting || !canFarm()) return false;
+      if (availablePieces(hand) > queued) return true;
+      notify(
+        hand.startsWith("piece:place:")
+          ? "Todas as peças guardadas já estão na fila."
+          : "Saldo insuficiente para mais uma peça.",
+      );
+      return false;
+    },
     visiting: () => Boolean(state.visiting),
     position: actions.position,
     ownerAvatar: () => state.visitFarm?.avatar,
@@ -547,20 +585,12 @@ export function mountFarm(
       );
     },
     onCell({ col, row, slot }, intent, hand) {
-      if (intent === "place" && hand.startsWith("animal:")) {
-        const [, mode, item] = hand.split(":");
+      if (intent === "place") {
+        const [kind, mode, item] = hand.split(":");
         return command(
           `cell-${col},${row},${slot}`,
           { type: mode === "buy" ? "buy" : "place", item, col, row, slot },
-          "Animal colocado.",
-        );
-      }
-      if (intent === "place") {
-        if (tool === "path") setTool("walk");
-        return command(
-          `cell-${col},${row}`,
-          { type: "buy", item: "caminho", col, row },
-          "Caminho de pedras colocado.",
+          kind === "animal" ? "Animal colocado." : "Peça colocada.",
         );
       } else if (intent === "till")
         return command(
@@ -597,6 +627,16 @@ export function mountFarm(
       openDesk((d) => d.openNotebook(id));
     };
   }
+  el("fair").onclick = () => {
+    sounds.play("abrir");
+    void panels.load(
+      Promise.all([import("./fair.ts"), shopCatalog()]),
+      ([{ fairStall }, catalog]) => {
+        stall ??= fairStall(state, farmActions, panels, catalog.fair);
+        stall.open();
+      },
+    );
+  };
   el("wallet-green").onclick = () => openDesk((d) => d.openPacks());
   el("character").onclick = () =>
     void panels.load(import("./character.ts"), ({ customize }) =>
@@ -723,6 +763,39 @@ export function mountFarm(
     if (label.textContent !== value) label.textContent = value;
   }
   let previousFarm: Farm | null | undefined;
+  const fairButton = el("fair");
+  const fairBadge = requiredElement<HTMLElement>(fairButton, ".fair-count");
+  let shownOrders = -1;
+  function showFairBadge(farm: Farm | null, now: number) {
+    const ready =
+      farm && state.user && !state.visiting ? readyOrders(farm, now) : 0;
+    if (ready === shownOrders) return;
+    shownOrders = ready;
+    fairBadge.hidden = !ready;
+    fairBadge.textContent = String(ready);
+    fairButton.setAttribute(
+      "aria-description",
+      ready === 1
+        ? "1 encomenda pronta para entregar"
+        : ready
+          ? `${ready} encomendas prontas para entregar`
+          : "Encomendas dos fregueses",
+    );
+  }
+  const helpLine = el("help-today");
+  function showHelp(farm: Farm | null) {
+    helpLine.hidden = !state.visiting || !farm;
+    if (!state.visiting || !farm) return;
+    // O limite pertence à fazenda do visitante, com o relógio dela.
+    const { earned, limit, full } = helpToday(
+      farm.help,
+      Date.now() + state.offset,
+    );
+    setLabel(
+      "help-today",
+      `Ajuda de hoje: ${earned}/${limit} XP${full ? ". A colheita ainda vai para o dono." : ""}`,
+    );
+  }
   function update() {
     const farm = state.farm,
       world = landscape(),
@@ -753,6 +826,10 @@ export function mountFarm(
       if (giftOnly && !farm?.inventory[state.selected]) setTool("walk");
       else el("tool-hint").textContent = seedHint();
     }
+    if (tool.startsWith("piece:")) {
+      if (availablePieces(tool) < 1) setTool("walk");
+      else el("tool-hint").textContent = pieceHint();
+    }
     if (isMachine(tool)) {
       if (!farm?.inventory[tool]) setTool("walk");
       else el("tool-hint").textContent = machineHint();
@@ -773,6 +850,8 @@ export function mountFarm(
     setLabel("coins", String(farm?.coins ?? "—"));
     setLabel("green-coins", String(farm?.greenCoins ?? "—"));
     setLabel("connection", status());
+    showFairBadge(farm, now);
+    showHelp(farm);
     const connection = el("connection");
     const online = String(status() === "Sincronizado");
     if (connection.dataset.online !== online)
@@ -813,6 +892,7 @@ export function mountFarm(
     }
     details?.update(world, now, Boolean(state.visiting));
     desk?.update();
+    stall?.update();
   }
   update();
   const timer = setInterval(update, 1000);

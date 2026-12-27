@@ -1,0 +1,163 @@
+.game-board dialog.game-panel[data-panel="fair"] {
+  width: min(440px, 50%);
+}
+.game-panel .fair-intro,
+.game-panel .fair-waits {
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+}
+.game-panel .fair-waits {
+  margin: 12px 0 0;
+}
+.fair-prize {
+  padding: 8px 10px;
+  border: 2px solid #96b654;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #f7ffdf, #d7ed9f);
+  box-shadow:
+    inset 0 2px #f6fff4,
+    0 2px #638230;
+}
+.game-panel .fair-prize p {
+  margin: 0 0 4px;
+  color: #31571e;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.fair-prize progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+}
+/* O resultado continua visível quando a lista está rolada. */
+.game-panel .fair-message {
+  position: sticky;
+  top: calc(24px + clamp(1.08rem, 1.5vw, 1.42rem) * 1.23);
+  z-index: 1;
+  min-height: 1.4em;
+  margin: 4px -16px 2px;
+  padding: 4px 16px;
+  color: #345728;
+  font-size: 0.84rem;
+  font-weight: 750;
+}
+.fair-message:not(:empty) {
+  background: #fff1cf;
+}
+.fair-orders {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fair-order {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 7px 10px;
+  padding: 9px 10px 10px;
+  border: 2px solid #d5ae6d;
+  border-radius: 13px;
+  background: linear-gradient(#fffce9, #f6e5b6);
+  box-shadow:
+    inset 0 2px #fffdf2,
+    0 2px #b2834a;
+}
+.fair-order.ready {
+  border-color: #578441;
+  background: linear-gradient(#fbffe6, #e2f0ae);
+  box-shadow:
+    inset 0 2px #fffee9,
+    0 2px #7c9a4c;
+}
+.fair-order.vacant {
+  display: block;
+  padding: 14px 10px;
+  border-style: dashed;
+  background: #f8ebc9;
+  box-shadow: none;
+  color: #6b5434;
+  font-size: 0.86rem;
+  text-align: center;
+}
+.fair-order.vacant time {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.fair-order:focus-visible {
+  outline: 3px solid #113c4a;
+  outline-offset: 2px;
+}
+.game-panel .fair-order h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.game-panel .fair-reward {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: 4px;
+  margin: 0;
+  color: #683a08;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.fair-reward .fair-xp {
+  margin-left: 6px;
+  color: #1d5476;
+}
+.fair-items {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fair-items li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.fair-items .item-art {
+  width: 42px;
+  height: 42px;
+  border: 2px solid #bad17f;
+  background: radial-gradient(#fffef3, #d7ee94);
+}
+.fair-items :is(canvas, svg) {
+  width: 34px;
+  height: 34px;
+}
+.fair-items b {
+  padding: 2px 8px;
+  border-radius: 9px;
+  background: #f6d4ae;
+  color: #713617;
+  font-variant-numeric: tabular-nums;
+}
+.fair-items .complete b {
+  background: #cdeb94;
+  color: #2b5320;
+}
+.fair-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+}
+.game-panel .fair-actions .button {
+  flex: 1;
+  min-height: 40px;
+}
+@media (max-width: 600px) {
+  .game-board dialog.game-panel[data-panel="fair"] {
+    width: min(100% - 20px, 440px);
+  }
+}

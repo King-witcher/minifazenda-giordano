@@ -114,7 +114,7 @@ export function mountFriends(
     tip.hidden = matches > 0;
     tip.textContent = query
       ? "Nenhum nome encontrado. Tente outra busca."
-      : "Convide alguém para visitar sua fazenda. Ajude na colheita e ganhe o mesmo XP que seu amigo!";
+      : "Convide alguém para visitar sua fazenda. Ajude na colheita e ganhe XP também, até o limite de cada dia!";
     const count = requiredElement(panel, ".friend-match-count");
     count.textContent = !query
       ? ""

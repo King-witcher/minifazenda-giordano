@@ -135,7 +135,14 @@ export function bindSceneInput(
       : null;
   }
   function eventCell(event: MouseEvent | KeyboardEvent) {
-    // Uma copa ou fachada pode cobrir o solo vizinho. A pá mira o chão.
+    // Uma copa ou fachada pode cobrir o solo vizinho. A pá e as peças miram o chão.
+    if (
+      read().tool.startsWith("piece:") &&
+      event instanceof MouseEvent &&
+      (event.button === 0 || event.type === "pointermove") &&
+      (event.type !== "click" || event.detail !== 0)
+    )
+      return cameraController.pointerCell(event, overlay);
     if (
       read().tool === "plow" &&
       event instanceof MouseEvent &&
@@ -282,6 +289,7 @@ export function bindSceneInput(
       source:
         event.button === 0 &&
         !tool.startsWith("animal:") &&
+        !tool.startsWith("piece:") &&
         !tool.startsWith("relocate:") &&
         !isMachine(tool) &&
         tool !== "storeBuildings" &&
@@ -515,7 +523,7 @@ export function bindSceneInput(
           : seed
             ? seedCursor(seed)
             : "";
-      overlay.dataset.hand = tool.startsWith("animal:")
+      overlay.dataset.hand = /^(animal|piece):/.test(tool)
         ? tool.split(":")[2]
         : isMachine(tool)
           ? tool

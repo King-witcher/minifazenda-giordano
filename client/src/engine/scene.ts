@@ -267,6 +267,10 @@ export function createScene(
         return;
       }
     }
+    if (tool.startsWith("piece:") && targetAt(cell)) {
+      actions.onBlocked("Escolha um quadrado livre para a peça.");
+      return;
+    }
     const order = actionAt(cell);
     const key = cellKey(cell);
     const { left } = interactionAt(key);

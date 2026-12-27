@@ -22,8 +22,10 @@ export function producerReady(object: WorldObject | undefined, now: number) {
 }
 
 // A coleta usa o produto informado pelo servidor, inclusive nas visitas.
-export function collectionFor(object: WorldObject | undefined): Collection {
-  switch (object?.production?.product) {
+export const collectionFor = (object: WorldObject | undefined) =>
+  collectionOf(object?.production?.product);
+export function collectionOf(product: string | undefined): Collection {
+  switch (product) {
     case "leite":
       return "milk";
     case "ovo":
@@ -55,7 +57,7 @@ export function interaction(
   }
   if (!plot) {
     if (!visiting && tool === "plow") return { cursor: "till", left: "till" };
-    if (!visiting && (tool === "path" || tool.startsWith("animal:")))
+    if (!visiting && (tool.startsWith("piece:") || tool.startsWith("animal:")))
       return { cursor: "move", left: "place" };
     return { cursor: "" };
   }

@@ -17,6 +17,17 @@ export const pictograms = {
     <path stroke="#fff2a2" d="m13 19 2-6m9 12h5"/>
     <path stroke-width="3" d="M28 28v3"/>
   `),
+  basket: quadro(`
+    <path fill="#8a4c28" d="M13 27C10-2 46-2 43 27l-5 1C39 7 17 7 18 28Z"/>
+    <path fill="#8fc63c" d="M11 26Q5 14 16 11q7 4 6 15Z"/>
+    <path fill="#ee6a3d" d="M18 28q-2-13 10-13t10 13Z"/>
+    <path fill="#ffc83f" d="M34 28q-1-11 7-12 7 3 5 12Z"/>
+    <path stroke="#fff2b0" stroke-width="2" d="M23 21q2-3 5-3m-13-3q-2 3-1 7"/>
+    <path fill="#dfa04b" d="M7 29h42l-5 18q-1 3-4 3H16q-3 0-4-3Z"/>
+    <path stroke="#a4632f" stroke-width="2" d="m18 31 2 17m8-17v17m10-17-2 17M10 39h36"/>
+    <path fill="#f3c473" d="M4 26h48v6H4Z"/>
+    <path stroke="#fff2b8" stroke-width="1.8" d="M8 28h15"/>
+  `),
   gift: quadro(`
     <path fill="#e64843" d="M28 18C4 20 9-8 28 13 47-8 52 20 28 18Z"/>
     <path stroke="#8d2823" d="m19 10 8 7 10-7"/>

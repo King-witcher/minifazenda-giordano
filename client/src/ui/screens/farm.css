@@ -473,7 +473,8 @@ body:has(:where(.game-board.is-expanded)) {
   width: 77%;
   height: 77%;
 }
-.friend-count {
+.friend-count,
+.fair-count {
   position: absolute;
   top: -5px;
   right: -7px;
@@ -510,6 +511,18 @@ body:has(:where(.game-board.is-expanded)) {
   text-overflow: ellipsis;
   white-space: nowrap;
   padding-inline: 2px;
+}
+#help-today {
+  display: block;
+  margin-top: 2px;
+  color: #ffe7a4;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+#help-today[hidden] {
+  display: none;
 }
 #return-home {
   width: 100%;

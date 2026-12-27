@@ -12,6 +12,7 @@ import (
 	"terreno/apps/backend/src/model"
 	"terreno/apps/backend/src/services"
 	farm "terreno/farm/server/game"
+	"terreno/farm/server/game/terrain"
 )
 
 func TestDurabilityIsolationAndConcurrentHarvest(t *testing.T) {
@@ -72,6 +73,10 @@ func TestShopInventoryAndGreenCurrency(t *testing.T) {
 		t.Fatal(err)
 	}
 	key := services.Digest([]byte(token))
+	carrot, fenceItem := testShopItem("cenoura"), testShopItem("cerca")
+	if _, err := s.DB.Exec(t.Context(), "UPDATE farms SET coins=$2 WHERE user_id=$1", u.ID, carrot.Price); err != nil {
+		t.Fatal(err)
+	}
 	apply := func(c farm.Command, at time.Time) farm.Farm {
 		t.Helper()
 		f, _, err := s.Farm(key, &c, at)
@@ -87,44 +92,34 @@ func TestShopInventoryAndGreenCurrency(t *testing.T) {
 	}
 	planted := apply(plant, now)
 	replay := apply(plant, now)
-	if replay.Version != planted.Version || replay.Inventory["cenoura"] != 0 || replay.Coins != 40-testShopItem("cenoura").Price {
+	if replay.Version != planted.Version || replay.Inventory["cenoura"] != 0 || replay.Coins != 0 {
 		t.Fatal(replay)
 	}
-	harvested := apply(farm.Command{ID: "harvest", Type: "harvest", Plot: address(4)}, now.Add((time.Duration(testShopItem("cenoura").GrowSeconds) * time.Second)))
-	if harvested.GreenCoins != 5 || harvested.XP != testShopItem("cenoura").XP || harvested.Coins != planted.Coins+10*testShopItem("cenoura").Reward {
+	harvested := apply(farm.Command{ID: "harvest", Type: "harvest", Plot: address(4)}, now.Add(time.Duration(carrot.GrowSeconds)*time.Second))
+	if harvested.GreenCoins != 5 || harvested.XP != carrot.XP || harvested.Coins != 10*carrot.Reward {
 		t.Fatal(harvested)
 	}
 	fence := apply(farm.Command{ID: "fence", Type: "buy", Item: "cerca"}, now)
-	if fence.GreenCoins != 5-testShopItem("cerca").Price || fence.Inventory["cerca"] != 1 || fence.Coins != harvested.Coins {
+	if fence.GreenCoins != 5 || fence.Inventory["cerca"] != 1 || fence.Coins != harvested.Coins-fenceItem.Price {
 		t.Fatal(fence)
 	}
 	if _, _, err := s.Farm(key, &farm.Command{ID: "bad", Type: "buy", Item: "inexistente"}, now); err == nil {
 		t.Fatal("item inexistente aceito")
 	}
-	if _, err := s.DB.Exec(context.Background(), "UPDATE farms SET xp=$2 WHERE user_id=$1", u.ID, xpRequired(100)); err != nil {
+	// O saldo em ouro não cobre a falta de notas.
+	notes := testShopItem("adubo").Price - 1
+	if _, err := s.DB.Exec(context.Background(), "UPDATE farms SET xp=$2,green_coins=$3 WHERE user_id=$1", u.ID, xpRequired(100), notes); err != nil {
 		t.Fatal(err)
 	}
-	var expensive farm.ShopItem
-	for _, item := range farm.ShopCatalog().Items {
-		if item.Category != "sementes" && item.Currency == "greenCoins" && item.Price > fence.GreenCoins {
-			expensive = item
-			break
-		}
-	}
-	if expensive.ID == "" {
-		t.Fatal("catálogo sem item para testar saldo insuficiente")
-	}
-	if _, _, err := s.Farm(key, &farm.Command{ID: "expensive", Type: "buy", Item: expensive.ID}, now); err == nil || normalizedError(err, "").Code != "insufficient_funds" {
+	if _, _, err := s.Farm(key, &farm.Command{ID: "expensive", Type: "buy", Item: "adubo"}, now); err == nil || normalizedError(err, "").Code != "insufficient_funds" {
 		t.Fatal(err)
 	}
 	saved, _, err := s.Farm(key, nil, now)
-	if err != nil || saved.Version != fence.Version || saved.GreenCoins != fence.GreenCoins {
+	if err != nil || saved.Version != fence.Version || saved.GreenCoins != notes || saved.Coins != fence.Coins {
 		t.Fatal(saved, err)
 	}
 	// Prepare saldo para exatamente uma lagoa e dispute a compra em duas abas.
-	before := saved
-	before.GreenCoins = testShopItem("lagoa").Price
-	if _, err := s.DB.Exec(context.Background(), "UPDATE farms SET green_coins=$2 WHERE user_id=$1", u.ID, before.GreenCoins); err != nil {
+	if _, err := s.DB.Exec(context.Background(), "UPDATE farms SET coins=$2 WHERE user_id=$1", u.ID, testShopItem("lagoa").Price); err != nil {
 		t.Fatal(err)
 	}
 	results := make(chan error, 2)
@@ -144,7 +139,7 @@ func TestShopInventoryAndGreenCurrency(t *testing.T) {
 		}
 	}
 	final, _, err := s.Farm(key, nil, now)
-	if err != nil || accepted != 1 || final.Inventory["lagoa"] != 1 || final.GreenCoins != before.GreenCoins-testShopItem("lagoa").Price || final.Coins != before.Coins {
+	if err != nil || accepted != 1 || final.Inventory["lagoa"] != 1 || final.GreenCoins != notes || final.Coins != 0 {
 		t.Fatal(final, accepted, err)
 	}
 }
@@ -218,7 +213,10 @@ func TestExpansaoDuasDirecoesEConcorrencia(t *testing.T) {
 	if _, _, err := s.Farm(key, &restricted, now); err == nil || normalizedError(err, "").Code != "level_locked" {
 		t.Fatal("expansão antes do nível quatro")
 	}
-	if _, err := s.DB.Exec(context.Background(), "UPDATE farms SET xp=$1, green_coins=7, coins=8040 WHERE user_id=$2", xpRequired(8), player.ID); err != nil {
+	// A faixa ao leste mede 2 × 8 e a do sul, já com o terreno mais largo, 10 × 2.
+	eastCoins, _ := terrain.ExpansionPrice(16, 0)
+	_, southNotes := terrain.ExpansionPrice(20, 1)
+	if _, err := s.DB.Exec(context.Background(), "UPDATE farms SET xp=$1, green_coins=$2, coins=$3 WHERE user_id=$4", xpRequired(8), southNotes, eastCoins+40, player.ID); err != nil {
 		t.Fatal(err)
 	}
 	for _, d := range []struct {
@@ -232,7 +230,7 @@ func TestExpansaoDuasDirecoesEConcorrencia(t *testing.T) {
 		cmd := farm.Command{ID: d.dir, Type: "expand", Direction: d.dir}
 		if d.dir == "east" {
 			cmd.Currency = "coins"
-			cmd.ExpectedPrice = 8000
+			cmd.ExpectedPrice = eastCoins
 		}
 		for range 2 {
 			expanded, _, err := s.Farm(key, &cmd, now)

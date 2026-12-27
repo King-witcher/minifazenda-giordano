@@ -17,7 +17,7 @@ func TestReciboDeAdubo(t *testing.T) {
 		t.Fatal(err)
 	}
 	key := services.Digest([]byte(token))
-	if _, err := s.DB.Exec(t.Context(), "UPDATE farms SET xp=$2 WHERE user_id=$1", u.ID, xpRequired(4)); err != nil {
+	if _, err := s.DB.Exec(t.Context(), "UPDATE farms SET xp=$2,green_coins=$3 WHERE user_id=$1", u.ID, xpRequired(4), 2*testShopItem("adubo").Price+1); err != nil {
 		t.Fatal(err)
 	}
 	var saved farm.Farm
@@ -33,7 +33,7 @@ func TestReciboDeAdubo(t *testing.T) {
 			}
 		}
 	}
-	if !saved.Plots[2].Fertilized || saved.Inventory["adubo"] != 1 || saved.Coins != 40 || saved.GreenCoins != 3 || saved.Version != 4 {
+	if !saved.Plots[2].Fertilized || saved.Inventory["adubo"] != 1 || saved.Coins != 40 || saved.GreenCoins != 1 || saved.Version != 4 {
 		t.Fatal(saved)
 	}
 }
@@ -45,7 +45,7 @@ func TestRecibosPacoteEMaquina(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	corn, pitaya := testShopItem("milho"), testShopItem("pitaya")
+	corn, pitaya, fuel := testShopItem("milho"), testShopItem("pitaya"), testShopItem("gasolina")
 	budget := testShopItem("colheitadeira").Price + 4*corn.Price
 	_, err = s.DB.Exec(context.Background(), "UPDATE farms SET xp=$2,coins=$3,green_coins=50,inventory='{}' WHERE user_id=$1", u.ID, xpRequired(60), budget)
 	if err != nil {
@@ -73,7 +73,7 @@ func TestRecibosPacoteEMaquina(t *testing.T) {
 			}
 		}
 	}
-	if f.Inventory["pitaya"] != pitaya.PackSize || f.Inventory["gasolina"] != 0 || f.GreenCoins != 50-pitaya.Price-testShopItem("gasolina").Price || f.Coins != 40*corn.Reward || f.XP != xpRequired(60)+4*corn.XP || f.Version != 9 {
+	if f.Inventory["pitaya"] != pitaya.PackSize || f.Inventory["gasolina"] != fuel.PackSize-1 || f.GreenCoins != 50-pitaya.Price-fuel.Price || f.Coins != 40*corn.Reward || f.XP != xpRequired(60)+4*corn.XP || f.Version != 9 {
 		t.Fatal(f)
 	}
 }

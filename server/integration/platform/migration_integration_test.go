@@ -134,10 +134,10 @@ func TestLegacyImportPreservesLoginSessionAndProgress(t *testing.T) {
 		t.Fatal(restored, err)
 	}
 	key := services.Digest([]byte(newToken))
-	if _, err := s.DB.Exec(ctx, "UPDATE farms SET coins=$2 WHERE user_id=$1", profile.ID, testShopItem("galinha-branca").Price); err != nil {
+	if _, err := s.DB.Exec(ctx, "UPDATE farms SET coins=$2 WHERE user_id=$1", profile.ID, testShopItem("galinha").Price); err != nil {
 		t.Fatal(err)
 	}
-	purchase, _, err := s.Farm(key, &farm.Command{ID: "compra", Type: "buy", Item: "galinha-branca"}, now)
+	purchase, _, err := s.Farm(key, &farm.Command{ID: "compra", Type: "buy", Item: "galinha"}, now)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -152,7 +152,7 @@ func TestLegacyImportPreservesLoginSessionAndProgress(t *testing.T) {
 		t.Fatal("sessão revogada reapareceu")
 	}
 	current, _, err := s.Farm(key, nil, now)
-	if err != nil || current.Version != purchase.Version || current.Inventory["galinha-branca"] != 1 || current.Inventory["gasolina"] != 0 {
+	if err != nil || current.Version != purchase.Version || current.Inventory["galinha"] != 1 || current.Inventory["gasolina"] != 0 {
 		t.Fatal(current, err)
 	}
 	// Uma nova origem com a mesma identidade legada precisa de reconciliação explícita.
@@ -233,8 +233,9 @@ func TestUpgradeTerrenoV1(t *testing.T) {
 			stables[o.ID] = o.Quantity
 		}
 	}
-	if stables["base-estabulo"] != 1 || stables["item-estabulo"] != 3 {
-		t.Fatal(stables)
+	// As unidades que estavam empilhadas voltam ao caderno, prontas para colocar.
+	if stables["base-estabulo"] != 1 || stables["item-estabulo"] != 1 || f.Inventory["estabulo"] != 3 {
+		t.Fatal(stables, f.Inventory)
 	}
 	if _, err := s.DB.Exec(ctx, "UPDATE farms SET plots=jsonb_set(plots,'{1,col}','0') WHERE user_id=$1", userID); err == nil {
 		t.Fatal("banco aceitou sobreposição de lotes")
@@ -303,6 +304,12 @@ func TestMigracaoTerrenoV7(t *testing.T) {
 	}
 	defer s.DB.Close()
 	legacy.RefreshStages(now)
+	// A coleta já prometida mantém o pagamento definido pela migração 20.
+	for i := range legacy.Objects {
+		if p := legacy.Objects[i].Production; p != nil {
+			p.Coins = legacyCycles[legacy.Objects[i].Kind].coins
+		}
+	}
 	for _, tc := range cases {
 		f, _, err := s.Farm(tc.name, nil, now)
 		if err != nil || f.Bounds != tc.after {

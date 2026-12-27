@@ -8,10 +8,9 @@ import (
 func TestSoloEAdubo(t *testing.T) {
 	now := time.Now().UTC()
 	for _, tc := range []struct {
-		crop   string
-		reward int
+		crop string
 	}{
-		{"milho", 2457}, {"feijao", 936}, {"cenoura", 1261},
+		{"milho"}, {"feijao"}, {"cenoura"},
 	} {
 		f := New(now)
 		f.Coins = 200
@@ -49,8 +48,8 @@ func TestSoloEAdubo(t *testing.T) {
 			t.Fatal(tc, p, f.Coins)
 		}
 		apply(harvest, ready, "")
-		wantCoins := 200 - rule.cost + tc.reward
-		if f.Coins != wantCoins || f.XP != levelRewards[3].XPRequired+rule.xp || f.GreenCoins != 4 || p.Fertilized || !p.NeedsTilling || p.Crop != nil {
+		wantCoins := 200 - rule.cost + 13*rule.reward
+		if f.Coins != wantCoins || f.XP != levelRewards[3].XPRequired+rule.xp || f.GreenCoins != 5-shopByID["adubo"].Price || p.Fertilized || !p.NeedsTilling || p.Crop != nil {
 			t.Fatal(tc, p, f)
 		}
 		left := f.Inventory[tc.crop]
@@ -97,7 +96,7 @@ func TestAduboInvalidoPreservaEstoque(t *testing.T) {
 		requireRejection(t, &f, Command{Type: "fertilize", Plot: address(tc.index)}, now, tc.code)
 	}
 	requireRejection(t, &f, Command{Type: "place", Item: "adubo"}, now, "inventory_only")
-	if err := f.Apply(Command{Type: "sell", Item: "adubo"}, now); err != nil || f.Coins != 41 || f.Inventory["adubo"] != 1 {
+	if err := f.Apply(Command{Type: "sell", Item: "adubo"}, now); err != nil || f.Coins != 40+shopByID["adubo"].SellPrice || f.Inventory["adubo"] != 1 {
 		t.Fatal(err, f)
 	}
 }

@@ -35,7 +35,7 @@ func TestFarmRules(t *testing.T) {
 	now := time.Date(2026, 1, 1, 12, 0, 0, 0, time.UTC)
 	for name, rule := range crops {
 		f := New(now)
-		f.Coins = 2000
+		f.Coins = 5000
 		f.GreenCoins = 100
 		clear(f.Inventory)
 		f.XP = levelRewards[99].XPRequired
